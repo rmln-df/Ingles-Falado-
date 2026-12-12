@@ -1,0 +1,1908 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <title>Inglês Falado — App de Prática</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      min-height: 100dvh;
+    }
+
+    /* Gerenciamento de Telas */
+    .screen {
+      display: none;
+      min-height: 100dvh;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .screen.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= TELA 1: PRINCIPAL (SPLASH / LANDING) ================= */
+    #screen-home {
+      background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
+      color: #ffffff;
+      justify-content: space-between;
+      padding: 28px 20px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #screen-home::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, transparent 70%);
+      top: -80px;
+      right: -80px;
+      pointer-events: none;
+    }
+
+    .home-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+      z-index: 1;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .home-center {
+      max-width: 680px;
+      width: 100%;
+      margin: auto;
+      text-align: center;
+      z-index: 1;
+      padding: 24px 0;
+    }
+
+    .app-icon-box {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 20px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #ffffff, #dbeafe);
+      color: #1e3a8a;
+      display: grid;
+      place-items: center;
+      font-size: 40px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .home-title {
+      font-size: clamp(32px, 7vw, 46px);
+      font-weight: 850;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+    }
+
+    .home-subtitle {
+      font-size: 16px;
+      color: #dbeafe;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    .home-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto 32px;
+    }
+
+    .metric-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 12px 8px;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .metric-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .metric-pill:active {
+      transform: scale(0.96);
+    }
+
+    .metric-pill strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .metric-pill span {
+      font-size: 11px;
+      color: #bfdbfe;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-enter {
+      width: 100%;
+      max-width: 380px;
+      padding: 17px 24px;
+      border: 0;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-enter:active {
+      transform: scale(0.98);
+    }
+
+    .home-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #93c5fd;
+      z-index: 1;
+    }
+
+    /* ================= TELA 2: APP / ÁREA SECUNDÁRIA ================= */
+    #screen-app {
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
+    }
+
+    .topbar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .sync-pill.online {
+      background: rgba(22, 163, 74, 0.25);
+      color: #bbf7d0;
+    }
+
+    .icon-btn {
+      border: 0;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .topbar-title h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .topbar-title p {
+      margin: 0;
+      font-size: 12px;
+      color: #bfdbfe;
+    }
+
+    .container {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* Sub-views dentro da tela secundária */
+    .subview {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .subview.active {
+      display: block;
+    }
+
+    /* Hub de Acesso (Menu Principal da Tela Secundária) */
+    .welcome-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .welcome-banner h3 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .welcome-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .hub-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .hub-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .hub-card:active {
+      transform: scale(0.98);
+    }
+
+    .hub-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      font-weight: 800;
+    }
+
+    .hub-icon.practice { background: #dbeafe; color: #1d4ed8; }
+    .hub-icon.search { background: #e0f2fe; color: #0369a1; }
+    .hub-icon.add { background: #dcfce7; color: #15803d; }
+
+    .hub-card h4 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .hub-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .hub-cta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tip-box {
+      background: var(--warning-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 13px 15px;
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    /* Botões Gerais e Inputs */
+    button {
+      font-family: inherit;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      color: #166534;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: #991b1b;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      font-size: 15px;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid rgba(37, 99, 235, 0.25);
+      border-color: var(--primary);
+    }
+
+    /* ================= ÁREA 1: COMEÇAR A PRATICAR ================= */
+    .practice-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .progress-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .flashcard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .badge-cat {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .fav-toggle {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .fav-toggle.is-fav {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .fc-english {
+      font-size: clamp(24px, 5.5vw, 32px);
+      font-weight: 850;
+      color: var(--navy);
+      margin: 12px 0 10px;
+      line-height: 1.25;
+    }
+
+    .fc-pron {
+      display: inline-block;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      color: #475569;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .fc-translation-box {
+      background: #f1f5f9;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+      cursor: pointer;
+    }
+
+    .fc-translation-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .fc-translation-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .fc-audio-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .fc-nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ================= ÁREA 2: PESQUISAR ================= */
+    .search-toolbar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .search-toolbar {
+        grid-template-columns: 1fr 200px auto;
+      }
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stats-bar {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .phrase-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .user-pill {
+      background: var(--success-soft);
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      margin-left: 6px;
+    }
+
+    .card-english {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      color: var(--navy);
+    }
+
+    .card-translation {
+      color: #334155;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .card-pron {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= ÁREA 3: ADICIONAR ATIVIDADES ================= */
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-card h3 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      color: var(--navy);
+    }
+
+    .form-card > p {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid .wide {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .form-grid label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 5px;
+    }
+
+    .audio-note {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .form-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    /* Barra de Navegação Inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    .nav-item {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 4px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-item span.nav-ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TELA 1: TELA PRINCIPAL ================= -->
+  <section id="screen-home" class="screen active">
+    <div class="home-top">
+      <span class="brand-badge">🇺🇸 Inglês Falado · Pro</span>
+      <span class="brand-badge" id="homeCatBadge">13 Categorias</span>
+    </div>
+
+    <div class="home-center">
+      <div class="app-icon-box">🗣️</div>
+      <h1 class="home-title">Inglês Falado</h1>
+      <p class="home-subtitle">
+        Domine frases essenciais do inglês americano com pronúncia guiada, áudio lento ou natural e seu próprio banco de atividades.
+      </p>
+
+      <div class="home-metrics">
+        <button type="button" class="metric-pill" id="btnMetricFrases" title="Ver todas as frases">
+          <strong id="metricTotal">200</strong>
+          <span>Frases</span>
+        </button>
+        <button type="button" class="metric-pill" id="btnMetricCriadas" title="Ver minhas frases criadas">
+          <strong id="metricCustom">0</strong>
+          <span>Criadas</span>
+        </button>
+        <button type="button" class="metric-pill" id="btnMetricFavoritas" title="Ver frases favoritas">
+          <strong id="metricFavs">0</strong>
+          <span>Favoritas</span>
+        </button>
+      </div>
+
+      <button class="btn-enter" id="btnStartApp">
+        <span>Acessar Painel de Estudos</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <div class="home-footer">
+      Pratique todos os dias ouvindo e repetindo em voz alta
+    </div>
+  </section>
+
+  <!-- ================= TELA 2: TELA SECUNDÁRIA (HUB + MÓDULOS) ================= -->
+  <section id="screen-app" class="screen">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <button class="icon-btn" id="btnBackControl" title="Voltar">←</button>
+          <div class="topbar-title">
+            <h2 id="topbarHeading">Painel de Acesso</h2>
+            <p id="topbarSub">Escolha uma atividade para continuar</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="sync-pill" id="firebaseStatus">Local</span>
+          <button class="icon-btn" id="btnHomeQuick" title="Tela Principal">🏠</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- SUB-TELA HUB (BOTÕES DE ACESSO) -->
+      <div id="view-hub" class="subview active">
+        <div class="welcome-banner">
+          <div>
+            <h3>O que vamos treinar hoje?</h3>
+            <p id="hubSummaryText">200 frases prontas disponíveis para estudo.</p>
+          </div>
+        </div>
+
+        <div class="hub-grid">
+          <button class="hub-card" data-open="view-practice">
+            <div class="hub-icon practice">🎯</div>
+            <div>
+              <h4>Começar a Praticar</h4>
+              <p>Treine frase por frase com cartões interativos, áudio lento e ritmo natural.</p>
+            </div>
+            <span class="hub-cta">Iniciar treino →</span>
+          </button>
+
+          <button class="hub-card" data-open="view-search">
+            <div class="hub-icon search">🔍</div>
+            <div>
+              <h4>Fazer Pesquisas</h4>
+              <p>Busque por palavra-chave, filtre por tema, ouça e gerencie suas frases.</p>
+            </div>
+            <span class="hub-cta">Abrir biblioteca →</span>
+          </button>
+
+          <button class="hub-card" data-open="view-add">
+            <div class="hub-icon add">➕</div>
+            <div>
+              <h4>Adicionar Atividades</h4>
+              <p>Crie novas frases, organize categorias e anexe áudios do seu celular.</p>
+            </div>
+            <span class="hub-cta">Cadastrar agora →</span>
+          </button>
+        </div>
+
+        <div class="tip-box">
+          <b>Dica de áudio:</b> Os botões utilizam a voz <i>English (United States)</i> do seu dispositivo. Use o modo lento para perceber cada sílaba e o natural para treinar o ouvido.
+        </div>
+      </div>
+
+      <!-- SUB-TELA 1: COMEÇAR A PRATICAR -->
+      <div id="view-practice" class="subview">
+        <div class="practice-controls">
+          <select id="practiceCategory">
+            <option value="">Todas as categorias</option>
+          </select>
+          <button class="btn btn-soft" id="btnShufflePractice" title="Frase aleatória">🎲 Aleatória</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span id="practiceCounter">Frase 1 de 200</span>
+            <span id="practicePercent">1%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="practiceProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="flashcard" id="flashcardBox">
+          <div class="flashcard-top">
+            <span class="badge-cat" id="fcCategory">CATEGORIA</span>
+            <button class="fav-toggle" id="fcFavBtn">☆ Favoritar</button>
+          </div>
+
+          <div class="fc-english" id="fcEnglish">Hi!</div>
+          <div class="fc-pron" id="fcPron">Pronúncia: Rái</div>
+
+          <div class="fc-translation-box" id="fcTranslationBox" title="Toque para ocultar/mostrar tradução">
+            <div class="fc-translation-text" id="fcTranslation">Oi!</div>
+            <div class="fc-translation-hint" id="fcHint">Toque para ocultar tradução e testar sua memória</div>
+          </div>
+
+          <div class="fc-audio-row">
+            <button class="btn btn-primary" id="fcSlowBtn">🐢 Ouvir devagar</button>
+            <button class="btn btn-soft" id="fcNormalBtn">▶ Ouvir natural</button>
+          </div>
+
+          <div class="fc-nav-row">
+            <button class="btn btn-secondary" id="fcPrevBtn">← Anterior</button>
+            <button class="btn btn-primary" id="fcNextBtn">Próxima →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB-TELA 2: FAZER PESQUISAS -->
+      <div id="view-search" class="subview">
+        <div class="search-toolbar">
+          <input id="searchInput" placeholder="Buscar frase em inglês, tradução ou tema…">
+          <select id="searchCategory">
+            <option value="">Todas as categorias</option>
+          </select>
+          <div class="filter-chips">
+            <button class="btn btn-secondary" id="btnFilterCustom">✎ Criadas</button>
+            <button class="btn btn-secondary" id="btnFilterFavs">★ Favoritas</button>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <span id="searchStats">200 frase(s) encontradas</span>
+          <button class="btn btn-soft" style="padding:6px 10px;font-size:12px" data-open="view-add">+ Nova frase</button>
+        </div>
+
+        <div id="phraseList"></div>
+      </div>
+
+      <!-- SUB-TELA 3: ADICIONAR ATIVIDADES -->
+      <div id="view-add" class="subview">
+        <section class="form-card">
+          <h3 id="formTitle">➕ Adicionar Nova Atividade</h3>
+          <p>Cadastre frases personalizadas, crie novas categorias e anexe seu próprio áudio.</p>
+
+          <form id="phraseForm">
+            <div class="form-grid">
+              <div class="wide">
+                <label for="newEnglish">Frase em inglês *</label>
+                <input id="newEnglish" required placeholder="Ex.: Could you help me?">
+              </div>
+              <div>
+                <label for="newTranslation">Tradução em português *</label>
+                <input id="newTranslation" required placeholder="Ex.: Você poderia me ajudar?">
+              </div>
+              <div>
+                <label for="newPron">Pronúncia aproximada</label>
+                <input id="newPron" placeholder="Ex.: Kud iú rélp mi">
+              </div>
+              <div>
+                <label for="newCategory">Categoria existente *</label>
+                <select id="newCategory"></select>
+              </div>
+              <div>
+                <label for="newCategoryName">Ou criar nova categoria</label>
+                <input id="newCategoryName" placeholder="Ex.: Viagens, Entrevistas...">
+              </div>
+              <div class="wide">
+                <label for="newAudio">Áudio da frase (opcional)</label>
+                <input id="newAudio" type="file" accept="audio/*">
+                <div class="audio-note">Selecione um arquivo de áudio do seu aparelho. Ele ficará salvo localmente no navegador.</div>
+              </div>
+            </div>
+
+            <div class="form-buttons">
+              <button class="btn btn-primary" type="submit" id="savePhraseBtn">＋ Salvar atividade</button>
+              <button class="btn btn-secondary" type="button" id="cancelEditBtn" style="display:none">Cancelar edição</button>
+            </div>
+            <div id="formMessage" class="status-msg" role="status"></div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <!-- NAVEGAÇÃO INFERIOR -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-open="view-hub">
+        <span class="nav-ico">⊞</span>
+        <span>Menu</span>
+      </button>
+      <button class="nav-item" data-open="view-practice">
+        <span class="nav-ico">🎯</span>
+        <span>Praticar</span>
+      </button>
+      <button class="nav-item" data-open="view-search">
+        <span class="nav-ico">🔍</span>
+        <span>Pesquisar</span>
+      </button>
+      <button class="nav-item" data-open="view-add">
+        <span class="nav-ico">➕</span>
+        <span>Adicionar</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- Firebase Realtime Database (Compat SDK) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // Substitua os valores abaixo pelos dados reais do seu projeto Firebase
+    const firebaseConfig = {
+      apiKey: "...",
+      authDomain: "...",
+      databaseURL: "...",
+      projectId: "...",
+      storageBucket: "...",
+      messagingSenderId: "...",
+      appId: "..."
+    };
+
+    const isFirebaseConfigured = Boolean(
+      firebaseConfig.apiKey &&
+      firebaseConfig.apiKey !== "..." &&
+      firebaseConfig.databaseURL &&
+      firebaseConfig.databaseURL !== "..."
+    );
+
+    let dbRef = null;
+    if (isFirebaseConfigured && window.firebase) {
+      try {
+        const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+        dbRef = firebase.database(app).ref('inglesFaladoApp');
+      } catch (err) {
+        console.warn('Falha ao inicializar o Firebase:', err);
+      }
+    }
+
+    const basePhrases = [
+      ["Cumprimentos", "Hi!", "Oi!", "Rái"],
+      ["Cumprimentos", "Hello!", "Olá!", "Rê-lôu"],
+      ["Cumprimentos", "Good morning.", "Bom dia.", "Gud mór-nin"],
+      ["Cumprimentos", "Good afternoon.", "Boa tarde.", "Gud éf-ter-nún"],
+      ["Cumprimentos", "Good evening.", "Boa noite (ao chegar).", "Gud ív-nin"],
+      ["Cumprimentos", "How are you?", "Como você está?", "Ráu ar iú"],
+      ["Cumprimentos", "How's it going?", "Como vão as coisas?", "Ráuz it gôu-in"],
+      ["Cumprimentos", "What's up?", "E aí?", "Uóts âp"],
+      ["Cumprimentos", "I'm doing well, thanks.", "Estou bem, obrigado(a).", "Áim dú-in uél, thénks"],
+      ["Cumprimentos", "Nice to meet you.", "Prazer em conhecer você.", "Náis tchu míit iú"],
+      ["Cumprimentos", "Long time no see.", "Quanto tempo!", "Lóng táim nôu sí"],
+      ["Cumprimentos", "How have you been?", "Como você tem passado?", "Ráu rév iú bin"],
+      ["Cumprimentos", "Good to see you.", "Que bom ver você.", "Gud tchu sí iú"],
+      ["Cumprimentos", "Have a great day!", "Tenha um ótimo dia!", "Rév â greit dêi"],
+      ["Cumprimentos", "See you later.", "Até mais tarde.", "Sí iú lêi-ter"],
+      ["Cumprimentos", "See you soon.", "Até breve.", "Sí iú sun"],
+      ["Cumprimentos", "Take care.", "Se cuida.", "Têik kér"],
+      ["Cumprimentos", "Have a good one.", "Tenha um bom dia/uma boa.", "Rév â gud uân"],
+      ["Cumprimentos", "Good night.", "Boa noite (ao se despedir).", "Gud náit"],
+      ["Cumprimentos", "Bye for now.", "Tchau por enquanto.", "Bái fer náu"],
+      ["Conversa", "What's your name?", "Qual é o seu nome?", "Uóts iór nêim"],
+      ["Conversa", "My name is Alex.", "Meu nome é Alex.", "Mái nêim iz É-leks"],
+      ["Conversa", "Where are you from?", "De onde você é?", "Uér ar iú frâm"],
+      ["Conversa", "I'm from Brazil.", "Sou do Brasil.", "Áim frâm brâ-zíl"],
+      ["Conversa", "Where do you live?", "Onde você mora?", "Uér du iú liv"],
+      ["Conversa", "I live in the city.", "Moro na cidade.", "Ái liv in dhâ sí-ti"],
+      ["Conversa", "What do you do?", "O que você faz?", "Uót du iú dú"],
+      ["Conversa", "I work from home.", "Trabalho de casa.", "Ái uârk frâm rôum"],
+      ["Conversa", "I'm a teacher.", "Sou professor(a).", "Áim â tí-tcher"],
+      ["Conversa", "What are you doing?", "O que você está fazendo?", "Uót ar iú dú-in"],
+      ["Conversa", "I'm just relaxing.", "Só estou descansando.", "Áim djâst ri-lék-sin"],
+      ["Conversa", "Are you busy?", "Você está ocupado(a)?", "Ar iú bí-zi"],
+      ["Conversa", "Not right now.", "Não neste momento.", "Nát ráit náu"],
+      ["Conversa", "Can I ask you something?", "Posso perguntar uma coisa?", "Kén ái ésk iú sâm-thin"],
+      ["Conversa", "Of course!", "Claro!", "Âv córs"],
+      ["Conversa", "Tell me about it.", "Pode me contar.", "Tél mi â-báut it"],
+      ["Conversa", "That sounds interesting.", "Isso parece interessante.", "Dhét sáundz ín-trés-tin"],
+      ["Conversa", "Really?", "Sério?", "Rí-â-li"],
+      ["Conversa", "Are you sure?", "Você tem certeza?", "Ar iú shúr"],
+      ["Conversa", "I think so.", "Acho que sim.", "Ái thínk sôu"],
+      ["Respostas comuns", "I don't know.", "Eu não sei.", "Ái dôunt nôu"],
+      ["Respostas comuns", "I have no idea.", "Não faço ideia.", "Ái rév nôu ai-dí-a"],
+      ["Respostas comuns", "I understand.", "Eu entendo.", "Ái ân-der-sténd"],
+      ["Respostas comuns", "I don't understand.", "Eu não entendo.", "Ái dôunt ân-der-sténd"],
+      ["Respostas comuns", "Could you repeat that?", "Você poderia repetir?", "Kud iú ri-píit dhét"],
+      ["Respostas comuns", "Could you speak more slowly?", "Poderia falar mais devagar?", "Kud iú spík mór slôu-li"],
+      ["Respostas comuns", "What do you mean?", "O que você quer dizer?", "Uót du iú mín"],
+      ["Respostas comuns", "That makes sense.", "Isso faz sentido.", "Dhét mêiks sénss"],
+      ["Respostas comuns", "You're right.", "Você tem razão.", "Iór ráit"],
+      ["Respostas comuns", "I agree with you.", "Eu concordo com você.", "Ái â-grí uídh iú"],
+      ["Respostas comuns", "I don't think so.", "Acho que não.", "Ái dôunt thínk sôu"],
+      ["Respostas comuns", "Maybe.", "Talvez.", "Mêi-bi"],
+      ["Respostas comuns", "Probably.", "Provavelmente.", "Prá-bâ-bli"],
+      ["Respostas comuns", "It depends.", "Depende.", "It di-péndz"],
+      ["Respostas comuns", "No worries.", "Sem problemas.", "Nôu uâr-iz"],
+      ["Respostas comuns", "That's okay.", "Tudo bem.", "Dhéts ôu-kêi"],
+      ["Respostas comuns", "Don't worry about it.", "Não se preocupe com isso.", "Dôunt uâr-i â-báut it"],
+      ["Respostas comuns", "I see.", "Entendi.", "Ái sí"],
+      ["Respostas comuns", "Let me think.", "Deixe-me pensar.", "Lét mi thínk"],
+      ["Respostas comuns", "I'll be right back.", "Já volto.", "Áil bi ráit bék"],
+      ["Educação e ajuda", "Please.", "Por favor.", "Plíz"],
+      ["Educação e ajuda", "Thank you.", "Obrigado(a).", "Thénk iú"],
+      ["Educação e ajuda", "Thanks a lot.", "Muito obrigado(a).", "Thénks â lát"],
+      ["Educação e ajuda", "You're welcome.", "De nada.", "Iór uél-kâm"],
+      ["Educação e ajuda", "Excuse me.", "Com licença.", "Eks-kiúz mi"],
+      ["Educação e ajuda", "I'm sorry.", "Sinto muito / desculpe.", "Áim sá-ri"],
+      ["Educação e ajuda", "My apologies.", "Peço desculpas.", "Mái â-pá-lâ-djíz"],
+      ["Educação e ajuda", "No problem.", "Sem problema.", "Nôu prá-blâm"],
+      ["Educação e ajuda", "Could you help me?", "Você poderia me ajudar?", "Kud iú rélp mi"],
+      ["Educação e ajuda", "I need some help.", "Preciso de ajuda.", "Ái níid sâm rélp"],
+      ["Educação e ajuda", "Can you show me?", "Você pode me mostrar?", "Kén iú shôu mi"],
+      ["Educação e ajuda", "One moment, please.", "Um momento, por favor.", "Uân môu-mânt, plíz"],
+      ["Educação e ajuda", "Just a second.", "Só um segundo.", "Djâst â sé-kând"],
+      ["Educação e ajuda", "After you.", "Depois de você.", "Éf-ter iú"],
+      ["Educação e ajuda", "That's very kind of you.", "Isso é muito gentil da sua parte.", "Dhéts vé-ri káind âv iú"],
+      ["Educação e ajuda", "I appreciate it.", "Eu agradeço.", "Ái â-prí-shi-eit it"],
+      ["Rotina", "I just woke up.", "Acabei de acordar.", "Ái djâst uôuk âp"],
+      ["Rotina", "I'm getting ready.", "Estou me arrumando.", "Áim gé-tin ré-di"],
+      ["Rotina", "I'm on my way.", "Estou a caminho.", "Áim án mái uêi"],
+      ["Rotina", "I'm running late.", "Estou atrasado(a).", "Áim râ-nin lêit"],
+      ["Rotina", "I'll be there soon.", "Chego aí em breve.", "Áil bi dhér sun"],
+      ["Rotina", "I'm almost there.", "Estou quase chegando.", "Áim óul-môust dhér"],
+      ["Rotina", "What time is it?", "Que horas são?", "Uót táim iz it"],
+      ["Rotina", "It's getting late.", "Está ficando tarde.", "Its gé-tin lêit"],
+      ["Rotina", "I'm tired.", "Estou cansado(a).", "Áim tái-erd"],
+      ["Rotina", "I'm hungry.", "Estou com fome.", "Áim rân-gri"],
+      ["Rotina", "I'm thirsty.", "Estou com sede.", "Áim thâr-sti"],
+      ["Rotina", "I'm feeling good.", "Estou me sentindo bem.", "Áim fí-lin gud"],
+      ["Rotina", "I need a break.", "Preciso de uma pausa.", "Ái níid â brêik"],
+      ["Rotina", "What are your plans today?", "Quais são seus planos para hoje?", "Uót ar iór plénz tâ-dêi"],
+      ["Rotina", "I don't have any plans.", "Não tenho planos.", "Ái dôunt rév é-ni plénz"],
+      ["Rotina", "Let's go.", "Vamos.", "Léts gôu"],
+      ["Rotina", "Let's get started.", "Vamos começar.", "Léts guét stár-tid"],
+      ["Rotina", "I'm ready.", "Estou pronto(a).", "Áim ré-di"],
+      ["Rotina", "I'm not ready yet.", "Ainda não estou pronto(a).", "Áim nát ré-di iét"],
+      ["Comida e restaurante", "I'm hungry. Let's eat.", "Estou com fome. Vamos comer.", "Áim rân-gri. Léts ít"],
+      ["Comida e restaurante", "Can I see the menu?", "Posso ver o cardápio?", "Kén ái sí dhâ mén-iu"],
+      ["Comida e restaurante", "I'd like some water.", "Eu gostaria de água.", "Áid láik sâm uó-ter"],
+      ["Comida e restaurante", "Can I have a coffee?", "Pode me trazer um café?", "Kén ái rév â ká-fi"],
+      ["Comida e restaurante", "I'll have the chicken.", "Vou querer o frango.", "Áil rév dhâ tchí-kin"],
+      ["Comida e restaurante", "What do you recommend?", "O que você recomenda?", "Uót du iú ré-kâ-ménd"],
+      ["Comida e restaurante", "I'm ready to order.", "Estou pronto(a) para pedir.", "Áim ré-di tchu ór-der"],
+      ["Comida e restaurante", "No onions, please.", "Sem cebola, por favor.", "Nôu ân-yânz, plíz"],
+      ["Comida e restaurante", "Could I get this to go?", "Pode embalar para viagem?", "Kud ái guét dhis tchu gôu"],
+      ["Comida e restaurante", "Can we get the check?", "Pode trazer a conta?", "Kén ui guét dhâ tchék"],
+      ["Comida e restaurante", "This is delicious.", "Isto está delicioso.", "Dhis iz di-lí-shâs"],
+      ["Comida e restaurante", "I'm full, thank you.", "Estou satisfeito(a), obrigado(a).", "Áim ful, thénk iú"],
+      ["Comida e restaurante", "Could I have another one?", "Poderia me trazer mais um?", "Kud ái rév â-nâ-dher uân"],
+      ["Comida e restaurante", "Is this spicy?", "Isto é apimentado?", "Iz dhis spái-si"],
+      ["Comida e restaurante", "I'm allergic to peanuts.", "Tenho alergia a amendoim.", "Áim â-lâr-djik tchu pí-nâts"],
+      ["Compras", "How much is this?", "Quanto custa isto?", "Ráu mâtch iz dhis"],
+      ["Compras", "How much does it cost?", "Quanto isso custa?", "Ráu mâtch dâz it kóst"],
+      ["Compras", "I'm just looking, thanks.", "Só estou olhando, obrigado(a).", "Áim djâst lú-kin, thénks"],
+      ["Compras", "Do you have this in another size?", "Você tem isto em outro tamanho?", "Du iú rév dhis in â-nâ-dher sáiz"],
+      ["Compras", "Do you have a smaller one?", "Você tem um menor?", "Du iú rév â smó-ler uân"],
+      ["Compras", "Can I try it on?", "Posso experimentar?", "Kén ái trái it án"],
+      ["Compras", "Where is the fitting room?", "Onde fica o provador?", "Uér iz dhâ fí-tin rúm"],
+      ["Compras", "I'll take it.", "Vou levar.", "Áil têik it"],
+      ["Compras", "That's too expensive.", "Isso é caro demais.", "Dhéts tú ik-spén-siv"],
+      ["Compras", "Is there a discount?", "Tem desconto?", "Iz dhér â dis-káunt"],
+      ["Compras", "Can I pay by card?", "Posso pagar com cartão?", "Kén ái pêi bái kárd"],
+      ["Compras", "Do you accept cash?", "Vocês aceitam dinheiro?", "Du iú âk-sépt késh"],
+      ["Compras", "Can I get a receipt?", "Pode me dar um recibo?", "Kén ái guét â ri-síit"],
+      ["Compras", "Where can I find this?", "Onde posso encontrar isto?", "Uér kén ái fáind dhis"],
+      ["Compras", "I'm looking for a gift.", "Estou procurando um presente.", "Áim lú-kin fer â guíft"],
+      ["Transporte e direções", "Where is the bathroom?", "Onde fica o banheiro?", "Uér iz dhâ béth-rúm"],
+      ["Transporte e direções", "Where is the nearest bus stop?", "Onde fica o ponto de ônibus mais próximo?", "Uér iz dhâ ní-rest bâs stáap"],
+      ["Transporte e direções", "How do I get downtown?", "Como chego ao centro?", "Ráu du ái guét dáun-táun"],
+      ["Transporte e direções", "Is it far from here?", "É longe daqui?", "Iz it fár frâm rír"],
+      ["Transporte e direções", "Can you call a taxi?", "Você pode chamar um táxi?", "Kén iú kól â ték-si"],
+      ["Transporte e direções", "I need a ride.", "Preciso de uma carona/transporte.", "Ái níid â ráid"],
+      ["Transporte e direções", "Turn left at the corner.", "Vire à esquerda na esquina.", "Târn léft ét dhâ cór-ner"],
+      ["Transporte e direções", "Turn right here.", "Vire à direita aqui.", "Târn ráit rír"],
+      ["Transporte e direções", "Go straight ahead.", "Siga em frente.", "Gôu strêit â-réd"],
+      ["Transporte e direções", "Please stop here.", "Por favor, pare aqui.", "Plíz stáap rír"],
+      ["Transporte e direções", "I think we're lost.", "Acho que estamos perdidos.", "Ái thínk uír lóst"],
+      ["Transporte e direções", "Can you show me on the map?", "Pode me mostrar no mapa?", "Kén iú shôu mi án dhâ mép"],
+      ["Transporte e direções", "What time does the bus leave?", "A que horas o ônibus sai?", "Uót táim dâz dhâ bâs líiv"],
+      ["Transporte e direções", "Where can I buy a ticket?", "Onde posso comprar uma passagem?", "Uér kén ái bái â tí-ket"],
+      ["Transporte e direções", "I have a reservation.", "Tenho uma reserva.", "Ái rév â ré-zer-vêi-shân"],
+      ["Trabalho e estudo", "I'm working right now.", "Estou trabalhando agora.", "Áim uâr-kin ráit náu"],
+      ["Trabalho e estudo", "I'm in a meeting.", "Estou em uma reunião.", "Áim in â míi-tin"],
+      ["Trabalho e estudo", "I'll send you an email.", "Vou enviar um e-mail para você.", "Áil sénd iú ân í-meil"],
+      ["Trabalho e estudo", "Can we talk later?", "Podemos conversar mais tarde?", "Kén ui tók lêi-ter"],
+      ["Trabalho e estudo", "I have a question.", "Tenho uma pergunta.", "Ái rév â kués-tchân"],
+      ["Trabalho e estudo", "I need more time.", "Preciso de mais tempo.", "Ái níid mór táim"],
+      ["Trabalho e estudo", "I'm almost finished.", "Estou quase terminando.", "Áim óul-môust fí-nisht"],
+      ["Trabalho e estudo", "Let's take a look.", "Vamos dar uma olhada.", "Léts têik â luk"],
+      ["Trabalho e estudo", "That works for me.", "Isso funciona para mim.", "Dhét uârks fer mi"],
+      ["Trabalho e estudo", "I'll check and let you know.", "Vou verificar e aviso você.", "Áil tchék én lét iú nôu"],
+      ["Trabalho e estudo", "Could you explain that again?", "Poderia explicar isso novamente?", "Kud iú ik-splêin dhét â-guén"],
+      ["Trabalho e estudo", "I need to study.", "Preciso estudar.", "Ái níid tchu stâ-di"],
+      ["Trabalho e estudo", "I'm learning English.", "Estou aprendendo inglês.", "Áim lâr-nin íng-lish"],
+      ["Trabalho e estudo", "How do you spell that?", "Como se soletra isso?", "Ráu du iú spél dhét"],
+      ["Trabalho e estudo", "What does this word mean?", "O que esta palavra significa?", "Uót dâz dhis uârd mín"],
+      ["Telefone e internet", "Can you hear me?", "Você consegue me ouvir?", "Kén iú ríer mi"],
+      ["Telefone e internet", "I can't hear you.", "Não consigo ouvir você.", "Ái ként ríer iú"],
+      ["Telefone e internet", "The connection is bad.", "A conexão está ruim.", "Dhâ câ-nék-shân iz béd"],
+      ["Telefone e internet", "You're breaking up.", "Sua voz está falhando.", "Iór brêi-kin âp"],
+      ["Telefone e internet", "I'll call you back.", "Vou ligar de volta.", "Áil kól iú bék"],
+      ["Telefone e internet", "Send me a message.", "Me envie uma mensagem.", "Sénd mi â més-idj"],
+      ["Telefone e internet", "Check your email.", "Verifique seu e-mail.", "Tchék iór í-meil"],
+      ["Telefone e internet", "Can you share the link?", "Pode compartilhar o link?", "Kén iú shér dhâ link"],
+      ["Telefone e internet", "My phone is almost dead.", "Meu celular está quase sem bateria.", "Mái fôun iz óul-môust déd"],
+      ["Telefone e internet", "I need to charge my phone.", "Preciso carregar meu celular.", "Ái níid tchu tchárdj mái fôun"],
+      ["Sentimentos e opiniões", "I'm happy for you.", "Estou feliz por você.", "Áim ré-pi fer iú"],
+      ["Sentimentos e opiniões", "I'm excited!", "Estou animado(a)!", "Áim ik-sái-tid"],
+      ["Sentimentos e opiniões", "I'm a little nervous.", "Estou um pouco nervoso(a).", "Áim â lí-tâl nâr-vâs"],
+      ["Sentimentos e opiniões", "I'm worried about it.", "Estou preocupado(a) com isso.", "Áim uâr-id â-báut it"],
+      ["Sentimentos e opiniões", "That makes me happy.", "Isso me deixa feliz.", "Dhét mêiks mi ré-pi"],
+      ["Sentimentos e opiniões", "I really like it.", "Eu gosto muito disso.", "Ái rí-â-li láik it"],
+      ["Sentimentos e opiniões", "I love this place.", "Eu adoro este lugar.", "Ái lâv dhis plêis"],
+      ["Sentimentos e opiniões", "I don't like that.", "Não gosto disso.", "Ái dôunt láik dhét"],
+      ["Sentimentos e opiniões", "That's amazing!", "Isso é incrível!", "Dhéts â-mêi-zin"],
+      ["Sentimentos e opiniões", "What a great idea!", "Que ótima ideia!", "Uót â grêit ai-dí-a"],
+      ["Sentimentos e opiniões", "I'm proud of you.", "Estou orgulhoso(a) de você.", "Áim práud âv iú"],
+      ["Sentimentos e opiniões", "I missed you.", "Senti sua falta.", "Ái míst iú"],
+      ["Sentimentos e opiniões", "I had a great time.", "Me diverti muito.", "Ái réd â grêit táim"],
+      ["Sentimentos e opiniões", "That's disappointing.", "Isso é decepcionante.", "Dhéts dis-â-póin-tin"],
+      ["Sentimentos e opiniões", "It doesn't matter.", "Isso não importa.", "It dâ-zânt mé-ter"],
+      ["Planos e convites", "Do you want to come with me?", "Você quer vir comigo?", "Du iú uánt tchu câm uídh mi"],
+      ["Planos e convites", "Are you free tonight?", "Você está livre hoje à noite?", "Ar iú frí tâ-náit"],
+      ["Planos e convites", "Would you like to join us?", "Você gostaria de se juntar a nós?", "Uud iú láik tchu djóin âs"],
+      ["Planos e convites", "Let's meet tomorrow.", "Vamos nos encontrar amanhã.", "Léts míit tâ-mó-rôu"],
+      ["Planos e convites", "What time should we meet?", "A que horas devemos nos encontrar?", "Uót táim shud ui míit"],
+      ["Planos e convites", "That sounds like fun.", "Parece divertido.", "Dhét sáundz láik fân"],
+      ["Planos e convites", "I'm looking forward to it.", "Estou ansioso(a) por isso.", "Áim lú-kin fór-uârd tchu it"],
+      ["Planos e convites", "Maybe next time.", "Talvez na próxima vez.", "Mêi-bi nékst táim"],
+      ["Planos e convites", "I can't make it today.", "Não vou conseguir hoje.", "Ái ként mêik it tâ-dêi"],
+      ["Planos e convites", "Thanks for inviting me.", "Obrigado(a) pelo convite.", "Thénks fer in-vái-tin mi"],
+      ["Emergências e saúde", "Are you okay?", "Você está bem?", "Ar iú ôu-kêi"],
+      ["Emergências e saúde", "I don't feel well.", "Não estou me sentindo bem.", "Ái dôunt fíil uél"],
+      ["Emergências e saúde", "I need a doctor.", "Preciso de um médico.", "Ái níid â dók-ter"],
+      ["Emergências e saúde", "Please call for help.", "Por favor, chame ajuda.", "Plíz kól fer rélp"],
+      ["Emergências e saúde", "Where is the nearest hospital?", "Onde fica o hospital mais próximo?", "Uér iz dhâ ní-rest rás-pi-tâl"],
+      ["Emergências e saúde", "I need some medicine.", "Preciso de um remédio.", "Ái níid sâm mé-di-sin"],
+      ["Emergências e saúde", "I have a headache.", "Estou com dor de cabeça.", "Ái rév â réd-eik"],
+      ["Emergências e saúde", "I'm feeling better now.", "Estou me sentindo melhor agora.", "Áim fí-lin bé-ter náu"],
+      ["Emergências e saúde", "Is there a pharmacy nearby?", "Há uma farmácia por perto?", "Iz dhér â fár-mâ-si nír-bái"],
+      ["Emergências e saúde", "Please speak slowly.", "Por favor, fale devagar.", "Plíz spík slôu-li"]
+    ];
+
+    const CUSTOM_KEY = 'english_custom_phrases_v1';
+    const CATS_KEY = 'english_custom_categories_v1';
+    const FAVS_KEY = 'english_fav_phrases_v1';
+
+    let customPhrases = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+    let customCategories = JSON.parse(localStorage.getItem(CATS_KEY) || '[]');
+    let favorites = JSON.parse(localStorage.getItem(FAVS_KEY) || '[]');
+
+    let editingId = null;
+    let activeAudio = null;
+    let currentSubview = 'view-hub';
+    let practiceIndex = 0;
+    let hideTranslation = false;
+    let onlyFavorites = false;
+    let onlyCustom = false;
+
+    function setFirebaseStatus(text, isOnline) {
+      const el = document.getElementById('firebaseStatus');
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle('online', Boolean(isOnline));
+    }
+
+    function dbOpen() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('Armazenamento de áudio não disponível'));
+          return;
+        }
+        const req = indexedDB.open('EnglishPhraseAudioDB', 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains('audios')) {
+            req.result.createObjectStore('audios');
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function audioSave(id, file) {
+      const db = await dbOpen();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('audios', 'readwrite');
+        tx.objectStore('audios').put(file, id);
+        tx.oncomplete = () => { db.close(); resolve(); };
+        tx.onerror = () => { db.close(); reject(tx.error); };
+      });
+    }
+
+    async function audioGet(id) {
+      const db = await dbOpen();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction('audios', 'readonly');
+        const req = tx.objectStore('audios').get(id);
+        req.onsuccess = () => { const v = req.result; db.close(); resolve(v || null); };
+        req.onerror = () => { db.close(); reject(req.error); };
+      });
+    }
+
+    async function audioDelete(id) {
+      try {
+        const db = await dbOpen();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('audios', 'readwrite');
+          tx.objectStore('audios').delete(id);
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch (e) { console.warn(e); }
+    }
+
+    function speak(text, rate) {
+      if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'en-US';
+          u.rate = rate;
+          const voices = speechSynthesis.getVoices();
+          const v = voices.find(x => /^en-US$/i.test(x.lang)) || voices.find(x => /^en/i.test(x.lang));
+          if (v) u.voice = v;
+          speechSynthesis.speak(u);
+          return;
+        } catch (e) { console.warn(e); }
+      }
+      try {
+        if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; }
+        activeAudio = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q=' + encodeURIComponent(text));
+        activeAudio.playbackRate = rate;
+        activeAudio.onerror = () => alert('Não foi possível carregar o áudio online. Verifique a internet.');
+        const p = activeAudio.play();
+        if (p && p.catch) p.catch(() => alert('O áudio foi bloqueado. Tente novamente.'));
+      } catch (e) {
+        alert('Não foi possível iniciar o áudio.');
+      }
+    }
+
+    async function playPhraseAudio(item, rate) {
+      if (item.customId) {
+        try {
+          const file = await audioGet(item.customId);
+          if (file) {
+            if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; }
+            const url = URL.createObjectURL(file);
+            activeAudio = new Audio(url);
+            activeAudio.playbackRate = rate;
+            activeAudio.onended = () => URL.revokeObjectURL(url);
+            await activeAudio.play();
+            return;
+          }
+        } catch (e) { console.warn('Erro ao reproduzir áudio salvo', e); }
+      }
+      speak(item.english, rate);
+    }
+
+    function getAllItems() {
+      const base = basePhrases.map((p, idx) => ({
+        uid: 'base_' + idx,
+        customId: null,
+        category: p[0],
+        english: p[1],
+        translation: p[2],
+        pron: p[3],
+        custom: false
+      }));
+      const added = customPhrases.map(p => ({
+        uid: p.id,
+        customId: p.id,
+        category: p.category,
+        english: p.english,
+        translation: p.translation,
+        pron: p.pron,
+        custom: true
+      }));
+      return [...base, ...added];
+    }
+
+    function getAllCategories() {
+      return [...new Set([
+        ...basePhrases.map(x => x[0]),
+        ...customCategories,
+        ...customPhrases.map(x => x.category)
+      ])].filter(Boolean).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    }
+
+    function saveLocalOnly() {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(customPhrases));
+      localStorage.setItem(CATS_KEY, JSON.stringify(customCategories));
+      localStorage.setItem(FAVS_KEY, JSON.stringify(favorites));
+    }
+
+    async function syncToFirebase() {
+      if (!dbRef) return;
+      try {
+        setFirebaseStatus('Sincronizando...', true);
+        await dbRef.set({
+          customPhrases,
+          customCategories,
+          favorites,
+          updatedAt: Date.now()
+        });
+        setFirebaseStatus('Firebase OK', true);
+      } catch (err) {
+        console.warn('Erro ao salvar no Firebase:', err);
+        setFirebaseStatus('Modo Local', false);
+      }
+    }
+
+    async function saveStorage() {
+      saveLocalOnly();
+      updateMetrics();
+      await syncToFirebase();
+    }
+
+    function toggleFavorite(uid) {
+      if (favorites.includes(uid)) {
+        favorites = favorites.filter(x => x !== uid);
+      } else {
+        favorites.push(uid);
+      }
+      saveStorage();
+      renderPracticeCard();
+      renderSearchList();
+    }
+
+    function updateMetrics() {
+      const total = basePhrases.length + customPhrases.length;
+      const cats = getAllCategories().length;
+      document.getElementById('metricTotal').textContent = total;
+      document.getElementById('metricCustom').textContent = customPhrases.length;
+      document.getElementById('metricFavs').textContent = favorites.length;
+      document.getElementById('homeCatBadge').textContent = `${cats} Categorias`;
+      document.getElementById('hubSummaryText').textContent =
+        `${total} frases disponíveis (${basePhrases.length} originais + ${customPhrases.length} suas) · ${favorites.length} favorita(s).`;
+    }
+
+    function populateCategorySelects() {
+      const cats = getAllCategories();
+      const targets = [
+        { el: document.getElementById('practiceCategory'), defaultLabel: 'Todas as categorias' },
+        { el: document.getElementById('searchCategory'), defaultLabel: 'Todas as categorias' },
+        { el: document.getElementById('newCategory'), defaultLabel: 'Selecione uma categoria' }
+      ];
+
+      targets.forEach(({ el, defaultLabel }) => {
+        const keep = el.value;
+        el.innerHTML = `<option value="">${defaultLabel}</option>`;
+        cats.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          el.appendChild(opt);
+        });
+        el.value = keep;
+      });
+    }
+
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    const viewMeta = {
+      'view-hub': { title: 'Painel de Acesso', sub: 'Escolha uma atividade para continuar' },
+      'view-practice': { title: 'Prática Guiada', sub: 'Ouça, repita e memorize no seu ritmo' },
+      'view-search': { title: 'Pesquisar Frases', sub: 'Explore por palavra-chave ou categoria' },
+      'view-add': { title: 'Adicionar Atividades', sub: 'Crie novas frases e áudios personalizados' }
+    };
+
+    function syncFilterButtonsUI() {
+      const favBtn = document.getElementById('btnFilterFavs');
+      const customBtn = document.getElementById('btnFilterCustom');
+      if (favBtn) favBtn.className = onlyFavorites ? 'btn btn-primary' : 'btn btn-secondary';
+      if (customBtn) customBtn.className = onlyCustom ? 'btn btn-primary' : 'btn btn-secondary';
+    }
+
+    function openSubview(viewId) {
+      currentSubview = viewId;
+      document.querySelectorAll('.subview').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.open === viewId);
+      });
+
+      const meta = viewMeta[viewId] || viewMeta['view-hub'];
+      document.getElementById('topbarHeading').textContent = meta.title;
+      document.getElementById('topbarSub').textContent = meta.sub;
+
+      if (viewId === 'view-practice') renderPracticeCard();
+      if (viewId === 'view-search') {
+        syncFilterButtonsUI();
+        renderSearchList();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getPracticeItems() {
+      const cat = document.getElementById('practiceCategory').value;
+      const items = getAllItems();
+      return cat ? items.filter(x => x.category === cat) : items;
+    }
+
+    function renderPracticeCard() {
+      const items = getPracticeItems();
+      if (!items.length) {
+        document.getElementById('fcEnglish').textContent = 'Nenhuma frase nesta categoria';
+        document.getElementById('fcTranslation').textContent = 'Selecione outra categoria acima.';
+        return;
+      }
+
+      if (practiceIndex >= items.length) practiceIndex = 0;
+      if (practiceIndex < 0) practiceIndex = items.length - 1;
+
+      const current = items[practiceIndex];
+      const isFav = favorites.includes(current.uid);
+      const pct = Math.round(((practiceIndex + 1) / items.length) * 100);
+
+      document.getElementById('practiceCounter').textContent = `Frase ${practiceIndex + 1} de ${items.length}`;
+      document.getElementById('practicePercent').textContent = `${pct}%`;
+      document.getElementById('practiceProgressFill').style.width = `${pct}%`;
+
+      document.getElementById('fcCategory').textContent = current.category + (current.custom ? ' · MINHA FRASE' : '');
+      document.getElementById('fcEnglish').textContent = current.english;
+      document.getElementById('fcPron').textContent = 'Pronúncia: ' + (current.pron || 'Não informada');
+
+      const favBtn = document.getElementById('fcFavBtn');
+      favBtn.textContent = isFav ? '★ Favorita' : '☆ Favoritar';
+      favBtn.classList.toggle('is-fav', isFav);
+      favBtn.onclick = () => toggleFavorite(current.uid);
+
+      const trText = document.getElementById('fcTranslation');
+      const trHint = document.getElementById('fcHint');
+      if (hideTranslation) {
+        trText.textContent = '••••••••••••••••••••';
+        trHint.textContent = 'Tradução oculta · Toque aqui para revelar';
+      } else {
+        trText.textContent = current.translation;
+        trHint.textContent = 'Toque para ocultar tradução e testar sua memória';
+      }
+
+      document.getElementById('fcSlowBtn').onclick = () => playPhraseAudio(current, 0.72);
+      document.getElementById('fcNormalBtn').onclick = () => playPhraseAudio(current, 1.0);
+    }
+
+    document.getElementById('practiceCategory').addEventListener('change', () => {
+      practiceIndex = 0;
+      renderPracticeCard();
+    });
+
+    document.getElementById('fcPrevBtn').addEventListener('click', () => {
+      practiceIndex--;
+      renderPracticeCard();
+    });
+
+    document.getElementById('fcNextBtn').addEventListener('click', () => {
+      practiceIndex++;
+      renderPracticeCard();
+    });
+
+    document.getElementById('btnShufflePractice').addEventListener('click', () => {
+      const items = getPracticeItems();
+      if (items.length > 1) {
+        let next = Math.floor(Math.random() * items.length);
+        if (next === practiceIndex) next = (practiceIndex + 1) % items.length;
+        practiceIndex = next;
+        renderPracticeCard();
+      }
+    });
+
+    document.getElementById('fcTranslationBox').addEventListener('click', () => {
+      hideTranslation = !hideTranslation;
+      renderPracticeCard();
+    });
+
+    function renderSearchList() {
+      const q = document.getElementById('searchInput').value.trim().toLocaleLowerCase();
+      const cat = document.getElementById('searchCategory').value;
+      const items = getAllItems().filter(p => {
+        if (cat && p.category !== cat) return false;
+        if (onlyFavorites && !favorites.includes(p.uid)) return false;
+        if (onlyCustom && !p.custom) return false;
+        if (!q) return true;
+        return [p.category, p.english, p.translation, p.pron].join(' ').toLocaleLowerCase().includes(q);
+      });
+
+      document.getElementById('searchStats').textContent =
+        `${items.length} frase(s) encontrada(s) · ${basePhrases.length} originais + ${customPhrases.length} suas`;
+
+      const list = document.getElementById('phraseList');
+      list.innerHTML = '';
+
+      if (!items.length) {
+        list.innerHTML = `<div class="phrase-card" style="text-align:center;color:var(--muted)">Nenhuma frase encontrada com os filtros atuais.</div>`;
+        return;
+      }
+
+      items.forEach(p => {
+        const isFav = favorites.includes(p.uid);
+        const card = document.createElement('article');
+        card.className = 'phrase-card';
+
+        const header = document.createElement('div');
+        header.className = 'card-header';
+
+        const catDiv = document.createElement('div');
+        catDiv.className = 'cat-label';
+        catDiv.textContent = p.category;
+        if (p.custom) {
+          const badge = document.createElement('span');
+          badge.className = 'user-pill';
+          badge.textContent = 'MINHA FRASE';
+          catDiv.appendChild(badge);
+        }
+
+        const favBtn = document.createElement('button');
+        favBtn.className = 'fav-toggle' + (isFav ? ' is-fav' : '');
+        favBtn.textContent = isFav ? '★' : '☆';
+        favBtn.title = 'Favoritar';
+        favBtn.onclick = () => toggleFavorite(p.uid);
+
+        header.append(catDiv, favBtn);
+
+        const en = document.createElement('div');
+        en.className = 'card-english';
+        en.textContent = p.english;
+
+        const tr = document.createElement('div');
+        tr.className = 'card-translation';
+        tr.textContent = p.translation;
+
+        const pr = document.createElement('p');
+        pr.className = 'card-pron';
+        pr.textContent = 'Pronúncia: ' + (p.pron || 'Não informada');
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        const slow = document.createElement('button');
+        slow.className = 'btn btn-primary';
+        slow.textContent = '🐢 Devagar';
+        slow.onclick = () => playPhraseAudio(p, 0.72);
+
+        const normal = document.createElement('button');
+        normal.className = 'btn btn-soft';
+        normal.textContent = '▶ Natural';
+        normal.onclick = () => playPhraseAudio(p, 1.0);
+
+        actions.append(slow, normal);
+
+        if (p.custom) {
+          const edit = document.createElement('button');
+          edit.className = 'btn btn-secondary';
+          edit.textContent = '✎ Editar';
+          edit.onclick = () => startEdit(p.customId);
+
+          const del = document.createElement('button');
+          del.className = 'btn btn-danger';
+          del.textContent = 'Excluir';
+          del.onclick = () => removePhrase(p.customId);
+
+          actions.append(edit, del);
+        }
+
+        card.append(header, en, tr, pr, actions);
+        list.appendChild(card);
+      });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderSearchList);
+    document.getElementById('searchCategory').addEventListener('change', renderSearchList);
+    document.getElementById('btnFilterFavs').addEventListener('click', () => {
+      onlyFavorites = !onlyFavorites;
+      syncFilterButtonsUI();
+      renderSearchList();
+    });
+    document.getElementById('btnFilterCustom').addEventListener('click', () => {
+      onlyCustom = !onlyCustom;
+      syncFilterButtonsUI();
+      renderSearchList();
+    });
+
+    function resetForm() {
+      editingId = null;
+      document.getElementById('phraseForm').reset();
+      document.getElementById('formTitle').textContent = '➕ Adicionar Nova Atividade';
+      document.getElementById('savePhraseBtn').textContent = '＋ Salvar atividade';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      document.getElementById('formMessage').textContent = '';
+    }
+
+    function startEdit(id) {
+      const item = customPhrases.find(x => x.id === id);
+      if (!item) return;
+      editingId = id;
+      openSubview('view-add');
+      document.getElementById('formTitle').textContent = '✎ Editar Atividade';
+      document.getElementById('newEnglish').value = item.english;
+      document.getElementById('newTranslation').value = item.translation;
+      document.getElementById('newPron').value = item.pron || '';
+      document.getElementById('newCategory').value = item.category;
+      document.getElementById('savePhraseBtn').textContent = 'Salvar alterações';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      document.getElementById('formMessage').textContent =
+        'Editando frase. Se não escolher outro arquivo de áudio, o atual será mantido.';
+    }
+
+    async function removePhrase(id) {
+      if (!confirm('Deseja excluir esta frase e o áudio associado?')) return;
+      customPhrases = customPhrases.filter(x => x.id !== id);
+      favorites = favorites.filter(x => x !== id);
+      await saveStorage();
+      await audioDelete(id);
+      populateCategorySelects();
+      renderSearchList();
+    }
+
+    document.getElementById('phraseForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const english = document.getElementById('newEnglish').value.trim();
+      const translation = document.getElementById('newTranslation').value.trim();
+      const pron = document.getElementById('newPron').value.trim();
+      let category = document.getElementById('newCategory').value;
+      const typedCategory = document.getElementById('newCategoryName').value.trim();
+
+      if (typedCategory) {
+        category = typedCategory;
+        if (!customCategories.includes(category)) customCategories.push(category);
+      }
+
+      if (!category) {
+        document.getElementById('formMessage').textContent = 'Selecione uma categoria ou digite uma nova.';
+        return;
+      }
+
+      const file = document.getElementById('newAudio').files[0];
+      const id = editingId || ('user_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8));
+      const record = { id, category, english, translation, pron };
+
+      if (editingId) {
+        const idx = customPhrases.findIndex(x => x.id === editingId);
+        if (idx >= 0) customPhrases[idx] = record;
+      } else {
+        customPhrases.push(record);
+      }
+
+      await saveStorage();
+
+      if (file) {
+        try {
+          await audioSave(id, file);
+        } catch (err) {
+          alert('Frase salva, mas não foi possível armazenar o arquivo de áudio no navegador.');
+        }
+      }
+
+      populateCategorySelects();
+      resetForm();
+      document.getElementById('formMessage').textContent = 'Atividade salva com sucesso!';
+    });
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+    document.getElementById('btnStartApp').addEventListener('click', () => {
+      goToScreen('screen-app');
+      openSubview('view-hub');
+    });
+
+    // Atalhos diretos dos indicadores da tela inicial (Frases, Criadas, Favoritas)
+    document.getElementById('btnMetricFrases').addEventListener('click', () => {
+      onlyFavorites = false;
+      onlyCustom = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchCategory').value = '';
+      goToScreen('screen-app');
+      openSubview('view-search');
+    });
+
+    document.getElementById('btnMetricCriadas').addEventListener('click', () => {
+      onlyFavorites = false;
+      onlyCustom = true;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchCategory').value = '';
+      goToScreen('screen-app');
+      openSubview('view-search');
+    });
+
+    document.getElementById('btnMetricFavoritas').addEventListener('click', () => {
+      onlyFavorites = true;
+      onlyCustom = false;
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchCategory').value = '';
+      goToScreen('screen-app');
+      openSubview('view-search');
+    });
+
+    document.getElementById('btnHomeQuick').addEventListener('click', () => {
+      goToScreen('screen-home');
+    });
+
+    document.getElementById('btnBackControl').addEventListener('click', () => {
+      if (currentSubview !== 'view-hub') {
+        openSubview('view-hub');
+      } else {
+        goToScreen('screen-home');
+      }
+    });
+
+    document.querySelectorAll('[data-open]').forEach(el => {
+      el.addEventListener('click', () => openSubview(el.dataset.open));
+    });
+
+    function listenFirebaseUpdates() {
+      if (!dbRef) {
+        setFirebaseStatus('Local', false);
+        return;
+      }
+
+      setFirebaseStatus('Firebase OK', true);
+
+      dbRef.on('value', snapshot => {
+        const data = snapshot.val();
+        if (!data) return;
+
+        if (Array.isArray(data.customPhrases)) customPhrases = data.customPhrases;
+        if (Array.isArray(data.customCategories)) customCategories = data.customCategories;
+        if (Array.isArray(data.favorites)) favorites = data.favorites;
+
+        saveLocalOnly();
+        populateCategorySelects();
+        updateMetrics();
+        renderPracticeCard();
+        renderSearchList();
+      }, err => {
+        console.warn('Erro ao escutar Realtime Database:', err);
+        setFirebaseStatus('Modo Local', false);
+      });
+    }
+
+    populateCategorySelects();
+    updateMetrics();
+    renderPracticeCard();
+    renderSearchList();
+    listenFirebaseUpdates();
+  </script>
+</body>
+</html>
