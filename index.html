@@ -1838,6 +1838,8 @@
     const CUSTOM_KEY = 'english_custom_phrases_v1';
     const CATS_KEY = 'english_custom_categories_v1';
     const FAVS_KEY = 'english_fav_phrases_v1';
+    const PENDING_SYNC_KEY = 'english_pending_sync_v1';
+    const LOCAL_UPDATED_KEY = 'english_local_updated_at_v1';
 
     let customPhrases = [];
     let customCategories = [];
@@ -2184,35 +2186,95 @@
       ])].filter(Boolean).sort((a, b) => a.localeCompare(b, 'pt-BR'));
     }
 
-    function saveLocalOnly() {
+    let isSyncing = false;
+    let firebaseConnected = false;
+
+    function hasPendingSync() {
+      try {
+        return localStorage.getItem(PENDING_SYNC_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function setPendingSync(flag) {
+      try {
+        if (flag) {
+          localStorage.setItem(PENDING_SYNC_KEY, '1');
+          localStorage.setItem(LOCAL_UPDATED_KEY, String(Date.now()));
+        } else {
+          localStorage.removeItem(PENDING_SYNC_KEY);
+        }
+      } catch (e) {}
+    }
+
+    function getLocalUpdatedAt() {
+      try {
+        return Number(localStorage.getItem(LOCAL_UPDATED_KEY) || 0);
+      } catch (e) {
+        return 0;
+      }
+    }
+
+    function saveLocalOnly(markPending = false) {
       try {
         localStorage.setItem(CUSTOM_KEY, JSON.stringify(customPhrases));
         localStorage.setItem(CATS_KEY, JSON.stringify(customCategories));
         localStorage.setItem(FAVS_KEY, JSON.stringify(favorites));
+        if (markPending) setPendingSync(true);
       } catch (e) {}
     }
 
     async function syncToFirebase() {
-      if (!dbRef) return;
+      if (!dbRef) {
+        setFirebaseStatus(hasPendingSync() ? 'Offline (pendente)' : 'Local', false);
+        return false;
+      }
+      if (!navigator.onLine) {
+        setPendingSync(true);
+        setFirebaseStatus('Offline (salvo)', false);
+        return false;
+      }
+      if (isSyncing) return false;
+      isSyncing = true;
       try {
         setFirebaseStatus('Sincronizando...', true);
-        await dbRef.set({
-          customPhrases,
-          customCategories,
-          favorites,
-          updatedAt: Date.now()
-        });
+        const now = Date.now();
+        await Promise.race([
+          dbRef.set({
+            customPhrases,
+            customCategories,
+            favorites,
+            updatedAt: now
+          }),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout Firebase')), 8000))
+        ]);
+        setPendingSync(false);
+        try { localStorage.setItem(LOCAL_UPDATED_KEY, String(now)); } catch (e) {}
         setFirebaseStatus('Firebase OK', true);
+        return true;
       } catch (err) {
-        console.warn('Erro ao salvar no Firebase:', err);
-        setFirebaseStatus('Modo Local', false);
+        console.warn('Sem rede ou falha ao sincronizar; mantido na fila local:', err);
+        setPendingSync(true);
+        setFirebaseStatus('Offline (pendente)', false);
+        return false;
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function flushPendingSyncIfNeeded() {
+      if (!dbRef || !navigator.onLine) return;
+      if (hasPendingSync()) {
+        await syncToFirebase();
       }
     }
 
     async function saveStorage() {
-      saveLocalOnly();
+      saveLocalOnly(true);
       updateMetrics();
-      await syncToFirebase();
+      // Dispara sincronização em segundo plano sem travar a interface quando offline
+      syncToFirebase();
     }
 
     function toggleFavorite(uid) {
@@ -2778,7 +2840,9 @@
 
       populateCategorySelects();
       resetForm();
-      document.getElementById('formMessage').textContent = 'Atividade salva com sucesso!';
+      document.getElementById('formMessage').textContent = navigator.onLine
+        ? 'Atividade salva com sucesso!'
+        : 'Atividade salva no aparelho! Será enviada ao banco assim que a internet voltar.';
     });
 
     document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
@@ -2806,35 +2870,87 @@
 
     function listenFirebaseUpdates() {
       if (!dbRef) {
-        setFirebaseStatus('Local', false);
+        setFirebaseStatus(hasPendingSync() ? 'Offline (pendente)' : 'Local', false);
         return;
       }
 
-      setFirebaseStatus('Firebase OK', true);
+      setFirebaseStatus(navigator.onLine ? (hasPendingSync() ? 'Sincronizando...' : 'Firebase OK') : 'Offline (salvo)', navigator.onLine);
+
+      try {
+        // Monitora estado real de conexão do SDK Firebase (.info/connected)
+        const connRef = firebase.database().ref('.info/connected');
+        connRef.on('value', snap => {
+          firebaseConnected = Boolean(snap.val());
+          if (firebaseConnected) {
+            if (hasPendingSync()) {
+              syncToFirebase();
+            } else {
+              setFirebaseStatus('Firebase OK', true);
+            }
+          } else {
+            setFirebaseStatus(hasPendingSync() ? 'Offline (pendente)' : 'Offline (local)', false);
+          }
+        });
+      } catch (e) {}
 
       try {
         dbRef.on('value', snapshot => {
           const data = snapshot.val();
-          if (!data) return;
+
+          // Se há alterações locais criadas offline aguardando envio, prioriza o dispositivo e sobe para a nuvem
+          if (hasPendingSync()) {
+            syncToFirebase();
+            return;
+          }
+
+          if (!data) {
+            if (customPhrases.length || customCategories.length || favorites.length) {
+              syncToFirebase();
+            }
+            return;
+          }
+
+          const remoteUpdatedAt = Number(data.updatedAt || 0);
+          const localUpdatedAt = getLocalUpdatedAt();
+          if (localUpdatedAt > remoteUpdatedAt && (customPhrases.length || customCategories.length || favorites.length)) {
+            syncToFirebase();
+            return;
+          }
 
           if (Array.isArray(data.customPhrases)) customPhrases = data.customPhrases;
           if (Array.isArray(data.customCategories)) customCategories = data.customCategories;
           if (Array.isArray(data.favorites)) favorites = data.favorites;
 
-          saveLocalOnly();
+          saveLocalOnly(false);
+          try { if (remoteUpdatedAt) localStorage.setItem(LOCAL_UPDATED_KEY, String(remoteUpdatedAt)); } catch (e) {}
           populateCategorySelects();
           updateMetrics();
           renderPracticeCard();
           renderSearchList();
+          setFirebaseStatus('Firebase OK', true);
         }, err => {
           console.warn('Erro ao escutar Realtime Database:', err);
-          setFirebaseStatus('Modo Local', false);
+          setFirebaseStatus(hasPendingSync() ? 'Offline (pendente)' : 'Modo Local', false);
         });
       } catch (err) {
         console.warn('Falha ao conectar ouvinte Firebase:', err);
-        setFirebaseStatus('Modo Local', false);
+        setFirebaseStatus(hasPendingSync() ? 'Offline (pendente)' : 'Modo Local', false);
       }
     }
+
+    window.addEventListener('online', () => {
+      flushPendingSyncIfNeeded();
+    });
+
+    window.addEventListener('offline', () => {
+      setFirebaseStatus(hasPendingSync() ? 'Offline (pendente)' : 'Offline (local)', false);
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        flushPendingSyncIfNeeded();
+      }
+    });
 
     function showToolsMessage(msg, isError = false) {
       const el = document.getElementById('toolsStatusMsg');
