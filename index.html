@@ -515,7 +515,7 @@
       color: #991b1b;
     }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 12px 14px;
       border: 1px solid #cbd5e1;
@@ -526,7 +526,13 @@
       font-size: 15px;
     }
 
-    input:focus, select:focus {
+    textarea {
+      min-height: 128px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input:focus, select:focus, textarea:focus {
       outline: 2px solid rgba(37, 99, 235, 0.25);
       border-color: var(--primary);
     }
@@ -536,7 +542,29 @@
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .practice-mode-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
       margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .practice-mode-bar label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
 
     .progress-wrap {
@@ -583,7 +611,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
       margin-bottom: 16px;
+    }
+
+    .badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .badge-cat {
@@ -593,6 +630,17 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .badge-song {
+      background: #f3e8ff;
+      color: #6b21a8;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       padding: 5px 10px;
       border-radius: 999px;
     }
@@ -623,7 +671,20 @@
       font-weight: 850;
       color: var(--navy);
       margin: 12px 0 10px;
-      line-height: 1.25;
+      line-height: 1.3;
+    }
+
+    .fc-english.lyrics-box {
+      font-size: clamp(16px, 3.8vw, 20px);
+      font-weight: 700;
+      text-align: left;
+      white-space: pre-line;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      max-height: 280px;
+      overflow-y: auto;
     }
 
     .fc-pron {
@@ -635,6 +696,14 @@
       border-radius: 10px;
       font-size: 14px;
       margin-bottom: 16px;
+    }
+
+    .fc-pron.lyrics-pron {
+      display: block;
+      text-align: left;
+      white-space: pre-line;
+      max-height: 140px;
+      overflow-y: auto;
     }
 
     .fc-translation-box {
@@ -655,16 +724,33 @@
       color: #1e293b;
     }
 
+    .fc-translation-text.lyrics-translation {
+      font-size: 15px;
+      text-align: left;
+      white-space: pre-line;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
     .fc-translation-hint {
       font-size: 12px;
       color: var(--muted);
+      margin-top: 6px;
     }
 
     .fc-audio-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .fc-stop-wrap {
       margin-bottom: 16px;
+    }
+
+    .fc-stop-wrap .btn {
+      width: 100%;
     }
 
     .fc-nav-row {
@@ -714,6 +800,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .cat-label {
@@ -733,11 +820,33 @@
       margin-left: 6px;
     }
 
+    .song-pill {
+      background: #f3e8ff;
+      color: #6b21a8;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      margin-left: 6px;
+      font-weight: 800;
+    }
+
     .card-english {
       font-size: 20px;
       font-weight: 800;
       margin: 6px 0 4px;
       color: var(--navy);
+    }
+
+    .card-english.lyrics-scroll {
+      font-size: 15px;
+      font-weight: 700;
+      white-space: pre-line;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      max-height: 220px;
+      overflow-y: auto;
     }
 
     .card-translation {
@@ -746,10 +855,27 @@
       margin-bottom: 4px;
     }
 
+    .card-translation.lyrics-scroll {
+      white-space: pre-line;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      max-height: 170px;
+      overflow-y: auto;
+      margin-top: 6px;
+    }
+
     .card-pron {
       font-size: 13px;
       color: var(--muted);
       margin: 0 0 12px;
+    }
+
+    .card-pron.lyrics-scroll {
+      white-space: pre-line;
+      max-height: 120px;
+      overflow-y: auto;
     }
 
     .card-actions {
@@ -986,7 +1112,7 @@
             <div class="hub-icon practice">🎯</div>
             <div>
               <h4>Começar a Praticar</h4>
-              <p>Treine frase por frase com cartões interativos, áudio lento e ritmo natural.</p>
+              <p>Treine frase por frase ou letra de música com modos de fala, ritmo e controle de reprodução.</p>
             </div>
             <span class="hub-cta">Iniciar treino →</span>
           </button>
@@ -995,7 +1121,7 @@
             <div class="hub-icon search">🔍</div>
             <div>
               <h4>Fazer Pesquisas</h4>
-              <p>Busque por palavra-chave, filtre por tema, ouça e gerencie suas frases.</p>
+              <p>Busque por palavra-chave, filtre por tema, ouça e gerencie suas frases e letras.</p>
             </div>
             <span class="hub-cta">Abrir biblioteca →</span>
           </button>
@@ -1004,7 +1130,7 @@
             <div class="hub-icon add">➕</div>
             <div>
               <h4>Adicionar Atividades</h4>
-              <p>Crie novas frases, organize categorias e anexe áudios do seu celular.</p>
+              <p>Crie frases curtas ou músicas completas com estrofes, categorias e áudios do seu celular.</p>
             </div>
             <span class="hub-cta">Cadastrar agora →</span>
           </button>
@@ -1013,14 +1139,14 @@
             <div class="hub-icon tools">🧰</div>
             <div>
               <h4>Ferramentas</h4>
-              <p>Importe e exporte frases em backup (.json) ou planilha (.csv).</p>
+              <p>Importe e exporte frases e letras em backup (.json) ou planilha (.csv).</p>
             </div>
             <span class="hub-cta">Abrir ferramentas →</span>
           </button>
         </div>
 
         <div class="tip-box">
-          <b>Dica de áudio:</b> Os botões utilizam a voz <i>English (United States)</i> do seu dispositivo. Use o modo lento para perceber cada sílaba e o natural para treinar o ouvido.
+          <b>Dica de áudio:</b> Os botões utilizam a voz <i>English (United States)</i> do seu dispositivo. Escolha o modo de fala (Natural, Devagar, Bem Devagar, Linha por Linha ou Expressivo / Melódico) e use <b>⏹ Parar</b> quando quiser interromper.
         </div>
       </div>
 
@@ -1031,6 +1157,20 @@
             <option value="">Todas as categorias</option>
           </select>
           <button type="button" class="btn btn-soft" id="btnShufflePractice" title="Frase aleatória">🎲 Aleatória</button>
+        </div>
+
+        <div class="practice-mode-bar">
+          <div>
+            <label for="practiceSpeechMode">🎙️ Modo da fala</label>
+            <select id="practiceSpeechMode">
+              <option value="natural">Natural (1.0x)</option>
+              <option value="slow">Devagar (0.72x)</option>
+              <option value="very_slow">Bem Devagar (0.55x)</option>
+              <option value="line_by_line">Linha por Linha (com pausa)</option>
+              <option value="expressive">Expressivo / Melódico</option>
+            </select>
+          </div>
+          <button type="button" class="btn btn-danger" id="fcStopBtn" title="Parar áudio ou fala">⏹ Parar</button>
         </div>
 
         <div class="progress-wrap">
@@ -1045,7 +1185,10 @@
 
         <div class="flashcard" id="flashcardBox">
           <div class="flashcard-top">
-            <span class="badge-cat" id="fcCategory">CATEGORIA</span>
+            <div class="badge-group">
+              <span class="badge-cat" id="fcCategory">CATEGORIA</span>
+              <span class="badge-song" id="fcSongBadge" style="display:none">🎵 MÚSICA / LETRA</span>
+            </div>
             <button type="button" class="fav-toggle" id="fcFavBtn">☆ Favoritar</button>
           </div>
 
@@ -1059,7 +1202,7 @@
 
           <div class="fc-audio-row">
             <button type="button" class="btn btn-primary" id="fcSlowBtn">🐢 Ouvir devagar</button>
-            <button type="button" class="btn btn-soft" id="fcNormalBtn">▶ Ouvir natural</button>
+            <button type="button" class="btn btn-soft" id="fcNormalBtn">▶ Ouvir no modo</button>
           </div>
 
           <div class="fc-nav-row">
@@ -1072,7 +1215,7 @@
       <!-- SUB-TELA 2: FAZER PESQUISAS -->
       <div id="view-search" class="subview">
         <div class="search-toolbar">
-          <input id="searchInput" placeholder="Buscar frase em inglês, tradução ou tema…">
+          <input id="searchInput" placeholder="Buscar frase, letra, tradução ou tema…">
           <select id="searchCategory">
             <option value="">Todas as categorias</option>
           </select>
@@ -1081,7 +1224,10 @@
 
         <div class="stats-bar">
           <span id="searchStats">200 frase(s) encontradas</span>
-          <button type="button" class="btn btn-soft" style="padding:6px 10px;font-size:12px" data-open="view-add" onclick="window.openSubview && window.openSubview('view-add')">+ Nova frase</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-danger" style="padding:6px 10px;font-size:12px" id="searchStopBtn">⏹ Parar áudio</button>
+            <button type="button" class="btn btn-soft" style="padding:6px 10px;font-size:12px" data-open="view-add" onclick="window.openSubview && window.openSubview('view-add')">+ Nova atividade</button>
+          </div>
         </div>
 
         <div id="phraseList"></div>
@@ -1091,32 +1237,53 @@
       <div id="view-add" class="subview">
         <section class="form-card">
           <h3 id="formTitle">➕ Adicionar Nova Atividade</h3>
-          <p>Cadastre frases personalizadas, crie novas categorias e anexe seu próprio áudio.</p>
+          <p>Cadastre frases curtas ou músicas/letras completas, escolha o modo da fala e anexe seu áudio.</p>
 
           <form id="phraseForm">
             <div class="form-grid">
-              <div class="wide">
-                <label for="newEnglish">Frase em inglês *</label>
+              <div>
+                <label for="activityType">Tipo de atividade *</label>
+                <select id="activityType">
+                  <option value="phrase">💬 Frase Curta</option>
+                  <option value="song">🎵 Música / Letra Completa</option>
+                </select>
+              </div>
+              <div>
+                <label for="newSpeechMode">🎙️ Modo da fala</label>
+                <select id="newSpeechMode">
+                  <option value="natural">Natural (1.0x)</option>
+                  <option value="slow">Devagar (0.72x)</option>
+                  <option value="very_slow">Bem Devagar (0.55x)</option>
+                  <option value="line_by_line">Linha por Linha (com pausa)</option>
+                  <option value="expressive">Expressivo / Melódico</option>
+                </select>
+              </div>
+
+              <div class="wide" id="englishFieldWrap">
+                <label for="newEnglish" id="newEnglishLabel">Frase em inglês *</label>
                 <input id="newEnglish" required placeholder="Ex.: Could you help me?">
               </div>
-              <div>
-                <label for="newTranslation">Tradução em português *</label>
+
+              <div id="translationFieldWrap">
+                <label for="newTranslation" id="newTranslationLabel">Tradução em português *</label>
                 <input id="newTranslation" required placeholder="Ex.: Você poderia me ajudar?">
               </div>
-              <div>
-                <label for="newPron">Pronúncia aproximada</label>
+
+              <div id="pronFieldWrap">
+                <label for="newPron" id="newPronLabel">Pronúncia aproximada</label>
                 <input id="newPron" placeholder="Ex.: Kud iú rélp mi">
               </div>
+
               <div>
                 <label for="newCategory">Categoria existente *</label>
                 <select id="newCategory"></select>
               </div>
               <div>
                 <label for="newCategoryName">Ou criar nova categoria</label>
-                <input id="newCategoryName" placeholder="Ex.: Viagens, Entrevistas...">
+                <input id="newCategoryName" placeholder="Ex.: Viagens, Músicas, Entrevistas...">
               </div>
               <div class="wide">
-                <label for="newAudio">Áudio da frase (opcional)</label>
+                <label for="newAudio">Áudio da frase ou música (opcional)</label>
                 <input id="newAudio" type="file" accept="audio/*">
                 <div class="audio-note">Selecione um arquivo de áudio do seu aparelho. Ele ficará salvo localmente no navegador.</div>
               </div>
@@ -1136,7 +1303,7 @@
         <div class="welcome-banner">
           <div>
             <h3>🧰 Ferramentas de Frases</h3>
-            <p>Exporte backup das suas frases ou importe arquivos (.json) para restaurar/somar.</p>
+            <p>Exporte backup das suas frases e letras ou importe arquivos (.json) para restaurar/somar.</p>
           </div>
         </div>
 
@@ -1455,11 +1622,51 @@
 
     let editingId = null;
     let activeAudio = null;
+    let activeObjectUrl = null;
     let currentSubview = 'view-hub';
     let practiceIndex = 0;
     let hideTranslation = false;
     let onlyFavorites = false;
     let onlyCustom = false;
+
+    // Controle de reprodução linha por linha / cancelamento
+    let playbackToken = 0;
+    let linePauseTimer = null;
+
+    const SPEECH_MODE_LABELS = {
+      natural: 'Natural (1.0x)',
+      slow: 'Devagar (0.72x)',
+      very_slow: 'Bem Devagar (0.55x)',
+      line_by_line: 'Linha por Linha (com pausa)',
+      expressive: 'Expressivo / Melódico'
+    };
+
+    function stopAudioAndSpeech() {
+      playbackToken++;
+      if (linePauseTimer) {
+        clearTimeout(linePauseTimer);
+        linePauseTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      if (activeAudio) {
+        try {
+          activeAudio.pause();
+          activeAudio.currentTime = 0;
+          activeAudio.onended = null;
+        } catch (e) {}
+        activeAudio = null;
+      }
+      if (activeObjectUrl) {
+        try {
+          URL.revokeObjectURL(activeObjectUrl);
+        } catch (e) {}
+        activeObjectUrl = null;
+      }
+    }
 
     function safeScrollTop() {
       try {
@@ -1524,25 +1731,43 @@
       } catch (e) { console.warn(e); }
     }
 
-    function speak(text, rate) {
+    function pickEnglishVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = speechSynthesis.getVoices() || [];
+      return voices.find(x => /^en-US$/i.test(x.lang)) || voices.find(x => /^en/i.test(x.lang)) || null;
+    }
+
+    function speakSingleUtterance(text, rate, pitch, token, onDone) {
+      if (token !== playbackToken) return;
       if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
         try {
-          speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(text);
           u.lang = 'en-US';
           u.rate = rate;
-          const voices = speechSynthesis.getVoices();
-          const v = voices.find(x => /^en-US$/i.test(x.lang)) || voices.find(x => /^en/i.test(x.lang));
+          u.pitch = pitch;
+          const v = pickEnglishVoice();
           if (v) u.voice = v;
+          u.onend = () => {
+            if (token === playbackToken && typeof onDone === 'function') onDone();
+          };
+          u.onerror = () => {
+            if (token === playbackToken && typeof onDone === 'function') onDone();
+          };
           speechSynthesis.speak(u);
           return;
-        } catch (e) { console.warn(e); }
+        } catch (e) {
+          console.warn(e);
+        }
       }
       try {
-        if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; }
         activeAudio = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q=' + encodeURIComponent(text));
         activeAudio.playbackRate = rate;
-        activeAudio.onerror = () => alert('Não foi possível carregar o áudio online. Verifique a internet.');
+        activeAudio.onended = () => {
+          if (token === playbackToken && typeof onDone === 'function') onDone();
+        };
+        activeAudio.onerror = () => {
+          alert('Não foi possível carregar o áudio online. Verifique a internet.');
+        };
         const p = activeAudio.play();
         if (p && p.catch) p.catch(() => alert('O áudio foi bloqueado. Tente novamente.'));
       } catch (e) {
@@ -1550,22 +1775,95 @@
       }
     }
 
-    async function playPhraseAudio(item, rate) {
-      if (item.customId) {
+    function speakWithMode(text, mode, token) {
+      if (token !== playbackToken) return;
+      if ('speechSynthesis' in window) {
+        try { speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      if (mode === 'line_by_line') {
+        const lines = String(text || '')
+          .split(/\r?\n/)
+          .map(l => l.trim())
+          .filter(Boolean);
+
+        if (!lines.length) return;
+
+        let idx = 0;
+        const step = () => {
+          if (token !== playbackToken) return;
+          if (idx >= lines.length) return;
+          const line = lines[idx++];
+          speakSingleUtterance(line, 0.88, 1.0, token, () => {
+            if (token !== playbackToken || idx >= lines.length) return;
+            linePauseTimer = setTimeout(() => {
+              if (token === playbackToken) step();
+            }, 650);
+          });
+        };
+        step();
+        return;
+      }
+
+      let rate = 1.0;
+      let pitch = 1.0;
+      if (mode === 'slow') {
+        rate = 0.72;
+        pitch = 1.0;
+      } else if (mode === 'very_slow') {
+        rate = 0.55;
+        pitch = 0.98;
+      } else if (mode === 'expressive') {
+        rate = 0.96;
+        pitch = 1.14;
+      } else {
+        rate = 1.0;
+        pitch = 1.0;
+      }
+
+      speakSingleUtterance(text, rate, pitch, token, null);
+    }
+
+    async function playPhraseAudio(item, modeOrRate) {
+      stopAudioAndSpeech();
+      const token = playbackToken;
+
+      let mode = 'natural';
+      if (typeof modeOrRate === 'number') {
+        mode = modeOrRate < 0.85 ? 'slow' : 'natural';
+      } else if (typeof modeOrRate === 'string' && modeOrRate) {
+        mode = modeOrRate;
+      } else if (item.speechMode) {
+        mode = item.speechMode;
+      }
+
+      if (item.customId && mode !== 'line_by_line') {
         try {
           const file = await audioGet(item.customId);
-          if (file) {
-            if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; }
+          if (file && token === playbackToken) {
             const url = URL.createObjectURL(file);
+            activeObjectUrl = url;
             activeAudio = new Audio(url);
-            activeAudio.playbackRate = rate;
-            activeAudio.onended = () => URL.revokeObjectURL(url);
+            if (mode === 'slow') activeAudio.playbackRate = 0.72;
+            else if (mode === 'very_slow') activeAudio.playbackRate = 0.65;
+            else if (mode === 'expressive') activeAudio.playbackRate = 1.02;
+            else activeAudio.playbackRate = 1.0;
+
+            activeAudio.onended = () => {
+              if (activeObjectUrl === url) {
+                try { URL.revokeObjectURL(url); } catch (e) {}
+                activeObjectUrl = null;
+              }
+            };
             await activeAudio.play();
             return;
           }
-        } catch (e) { console.warn('Erro ao reproduzir áudio salvo', e); }
+        } catch (e) {
+          console.warn('Erro ao reproduzir áudio salvo', e);
+        }
       }
-      speak(item.english, rate);
+
+      speakWithMode(item.english, mode, token);
     }
 
     function getAllItems() {
@@ -1576,6 +1874,8 @@
         english: p[1],
         translation: p[2],
         pron: p[3],
+        activityType: 'phrase',
+        speechMode: 'natural',
         custom: false
       }));
       const added = customPhrases.map(p => ({
@@ -1585,6 +1885,8 @@
         english: p.english,
         translation: p.translation,
         pron: p.pron,
+        activityType: p.activityType === 'song' ? 'song' : 'phrase',
+        speechMode: p.speechMode || 'natural',
         custom: true
       }));
       return [...base, ...added];
@@ -1648,7 +1950,7 @@
       document.getElementById('metricFavs').textContent = favorites.length;
       document.getElementById('homeCatBadge').textContent = `${cats} Categorias`;
       document.getElementById('hubSummaryText').textContent =
-        `${total} frases disponíveis (${basePhrases.length} originais + ${customPhrases.length} suas) · ${favorites.length} favorita(s).`;
+        `${total} frases/letras disponíveis (${basePhrases.length} originais + ${customPhrases.length} suas) · ${favorites.length} favorita(s).`;
     }
 
     function populateCategorySelects() {
@@ -1673,6 +1975,7 @@
     }
 
     function goToScreen(screenId) {
+      stopAudioAndSpeech();
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       const target = document.getElementById(screenId);
       if (target) target.classList.add('active');
@@ -1683,11 +1986,12 @@
       'view-hub': { title: 'Painel de Acesso', sub: 'Escolha uma atividade para continuar' },
       'view-practice': { title: 'Prática Guiada', sub: 'Ouça, repita e memorize no seu ritmo' },
       'view-search': { title: 'Pesquisar Frases', sub: 'Explore por palavra-chave ou categoria' },
-      'view-add': { title: 'Adicionar Atividades', sub: 'Crie novas frases e áudios personalizados' },
+      'view-add': { title: 'Adicionar Atividades', sub: 'Crie novas frases, letras e áudios personalizados' },
       'view-tools': { title: 'Ferramentas', sub: 'Importar e exportar frases e backups' }
     };
 
     function openSubview(viewId) {
+      stopAudioAndSpeech();
       currentSubview = viewId;
       document.querySelectorAll('.subview').forEach(v => v.classList.remove('active'));
       const target = document.getElementById(viewId);
@@ -1733,16 +2037,24 @@
       if (practiceIndex < 0) practiceIndex = items.length - 1;
 
       const current = items[practiceIndex];
+      const isSong = current.activityType === 'song';
       const isFav = favorites.includes(current.uid);
       const pct = Math.round(((practiceIndex + 1) / items.length) * 100);
 
-      document.getElementById('practiceCounter').textContent = `Frase ${practiceIndex + 1} de ${items.length}`;
+      document.getElementById('practiceCounter').textContent = `Item ${practiceIndex + 1} de ${items.length}`;
       document.getElementById('practicePercent').textContent = `${pct}%`;
       document.getElementById('practiceProgressFill').style.width = `${pct}%`;
 
-      document.getElementById('fcCategory').textContent = current.category + (current.custom ? ' · MINHA FRASE' : '');
-      document.getElementById('fcEnglish').textContent = current.english;
-      document.getElementById('fcPron').textContent = 'Pronúncia: ' + (current.pron || 'Não informada');
+      document.getElementById('fcCategory').textContent = current.category + (current.custom ? ' · MINHA ATIVIDADE' : '');
+      document.getElementById('fcSongBadge').style.display = isSong ? 'inline-flex' : 'none';
+
+      const engEl = document.getElementById('fcEnglish');
+      engEl.textContent = current.english;
+      engEl.classList.toggle('lyrics-box', isSong);
+
+      const pronEl = document.getElementById('fcPron');
+      pronEl.textContent = 'Pronúncia: ' + (current.pron || 'Não informada');
+      pronEl.classList.toggle('lyrics-pron', isSong);
 
       const favBtn = document.getElementById('fcFavBtn');
       favBtn.textContent = isFav ? '★ Favorita' : '☆ Favoritar';
@@ -1751,34 +2063,47 @@
 
       const trText = document.getElementById('fcTranslation');
       const trHint = document.getElementById('fcHint');
+      trText.classList.toggle('lyrics-translation', isSong);
       if (hideTranslation) {
-        trText.textContent = '••••••••••••••••••••';
+        trText.textContent = isSong ? '••••••••••••••••••••••••••••\n••••••••••••••••••••••••••••' : '••••••••••••••••••••';
         trHint.textContent = 'Tradução oculta · Toque aqui para revelar';
       } else {
         trText.textContent = current.translation;
         trHint.textContent = 'Toque para ocultar tradução e testar sua memória';
       }
 
-      document.getElementById('fcSlowBtn').onclick = () => playPhraseAudio(current, 0.72);
-      document.getElementById('fcNormalBtn').onclick = () => playPhraseAudio(current, 1.0);
+      const modeSelect = document.getElementById('practiceSpeechMode');
+      if (current.custom && current.speechMode && SPEECH_MODE_LABELS[current.speechMode]) {
+        modeSelect.value = current.speechMode;
+      }
+
+      document.getElementById('fcSlowBtn').onclick = () => playPhraseAudio(current, 'slow');
+      document.getElementById('fcNormalBtn').onclick = () => playPhraseAudio(current, modeSelect.value || 'natural');
     }
 
+    document.getElementById('fcStopBtn').addEventListener('click', stopAudioAndSpeech);
+    document.getElementById('searchStopBtn').addEventListener('click', stopAudioAndSpeech);
+
     document.getElementById('practiceCategory').addEventListener('change', () => {
+      stopAudioAndSpeech();
       practiceIndex = 0;
       renderPracticeCard();
     });
 
     document.getElementById('fcPrevBtn').addEventListener('click', () => {
+      stopAudioAndSpeech();
       practiceIndex--;
       renderPracticeCard();
     });
 
     document.getElementById('fcNextBtn').addEventListener('click', () => {
+      stopAudioAndSpeech();
       practiceIndex++;
       renderPracticeCard();
     });
 
     document.getElementById('btnShufflePractice').addEventListener('click', () => {
+      stopAudioAndSpeech();
       const items = getPracticeItems();
       if (items.length > 1) {
         let next = Math.floor(Math.random() * items.length);
@@ -1805,17 +2130,18 @@
       });
 
       document.getElementById('searchStats').textContent =
-        `${items.length} frase(s) encontrada(s) · ${basePhrases.length} originais + ${customPhrases.length} suas`;
+        `${items.length} item(ns) encontrado(s) · ${basePhrases.length} originais + ${customPhrases.length} suas`;
 
       const list = document.getElementById('phraseList');
       list.innerHTML = '';
 
       if (!items.length) {
-        list.innerHTML = `<div class="phrase-card" style="text-align:center;color:var(--muted)">Nenhuma frase encontrada com os filtros atuais.</div>`;
+        list.innerHTML = `<div class="phrase-card" style="text-align:center;color:var(--muted)">Nenhuma frase ou letra encontrada com os filtros atuais.</div>`;
         return;
       }
 
       items.forEach(p => {
+        const isSong = p.activityType === 'song';
         const isFav = favorites.includes(p.uid);
         const card = document.createElement('article');
         card.className = 'phrase-card';
@@ -1829,8 +2155,14 @@
         if (p.custom) {
           const badge = document.createElement('span');
           badge.className = 'user-pill';
-          badge.textContent = 'MINHA FRASE';
+          badge.textContent = 'MINHA ATIVIDADE';
           catDiv.appendChild(badge);
+        }
+        if (isSong) {
+          const songBadge = document.createElement('span');
+          songBadge.className = 'song-pill';
+          songBadge.textContent = '🎵 MÚSICA / LETRA';
+          catDiv.appendChild(songBadge);
         }
 
         const favBtn = document.createElement('button');
@@ -1843,15 +2175,15 @@
         header.append(catDiv, favBtn);
 
         const en = document.createElement('div');
-        en.className = 'card-english';
+        en.className = 'card-english' + (isSong ? ' lyrics-scroll' : '');
         en.textContent = p.english;
 
         const tr = document.createElement('div');
-        tr.className = 'card-translation';
+        tr.className = 'card-translation' + (isSong ? ' lyrics-scroll' : '');
         tr.textContent = p.translation;
 
         const pr = document.createElement('p');
-        pr.className = 'card-pron';
+        pr.className = 'card-pron' + (isSong ? ' lyrics-scroll' : '');
         pr.textContent = 'Pronúncia: ' + (p.pron || 'Não informada');
 
         const actions = document.createElement('div');
@@ -1861,15 +2193,21 @@
         slow.type = 'button';
         slow.className = 'btn btn-primary';
         slow.textContent = '🐢 Devagar';
-        slow.onclick = () => playPhraseAudio(p, 0.72);
+        slow.onclick = () => playPhraseAudio(p, 'slow');
 
         const normal = document.createElement('button');
         normal.type = 'button';
         normal.className = 'btn btn-soft';
-        normal.textContent = '▶ Natural';
-        normal.onclick = () => playPhraseAudio(p, 1.0);
+        normal.textContent = '▶ ' + (SPEECH_MODE_LABELS[p.speechMode] || 'Natural');
+        normal.onclick = () => playPhraseAudio(p, p.speechMode || 'natural');
 
-        actions.append(slow, normal);
+        const stopBtn = document.createElement('button');
+        stopBtn.type = 'button';
+        stopBtn.className = 'btn btn-secondary';
+        stopBtn.textContent = '⏹ Parar';
+        stopBtn.onclick = stopAudioAndSpeech;
+
+        actions.append(slow, normal, stopBtn);
 
         if (p.custom) {
           const edit = document.createElement('button');
@@ -1894,10 +2232,11 @@
 
     document.getElementById('searchInput').addEventListener('input', renderSearchList);
     document.getElementById('searchCategory').addEventListener('change', renderSearchList);
+
     function syncFavFilterBtn() {
       const btn = document.getElementById('btnFilterFavs');
       if (!btn) return;
-      btn.className = onlyFavorites ? 'btn btn-primary' : 'btn btn-secondary';
+      btn.className = (onlyFavorites || onlyCustom) ? 'btn btn-primary' : 'btn btn-secondary';
       btn.textContent = onlyCustom ? '★ Criadas (on)' : '★ Favoritas';
     }
 
@@ -1929,9 +2268,101 @@
     document.getElementById('btnMetricCustom').addEventListener('click', () => openMetricFilter('custom'));
     document.getElementById('btnMetricFavs').addEventListener('click', () => openMetricFilter('favorites'));
 
+    function swapFieldTag(containerId, oldElId, tagName, attrs) {
+      const wrap = document.getElementById(containerId);
+      const oldEl = document.getElementById(oldElId);
+      if (!wrap || !oldEl) return null;
+      const prevVal = oldEl.value;
+      const newEl = document.createElement(tagName);
+      newEl.id = oldElId;
+      if (attrs.required) newEl.required = true;
+      if (attrs.placeholder) newEl.placeholder = attrs.placeholder;
+      if (tagName === 'textarea') {
+        newEl.rows = attrs.rows || 6;
+      }
+      newEl.value = prevVal;
+      oldEl.replaceWith(newEl);
+      return newEl;
+    }
+
+    function applyActivityTypeFields(type, forceValues) {
+      const isSong = type === 'song';
+      const engLabel = document.getElementById('newEnglishLabel');
+      const trLabel = document.getElementById('newTranslationLabel');
+      const pronLabel = document.getElementById('newPronLabel');
+
+      if (isSong) {
+        engLabel.textContent = 'Letra em inglês (estrofes e linhas) *';
+        trLabel.textContent = 'Tradução em português (linhas/estrofes)';
+        pronLabel.textContent = 'Pronúncia aproximada (linhas/estrofes)';
+
+        const eEl = swapFieldTag('englishFieldWrap', 'newEnglish', 'textarea', {
+          required: true,
+          rows: 7,
+          placeholder: 'Cole ou digite a letra completa em inglês...\nLinha 1\nLinha 2'
+        });
+        const tEl = swapFieldTag('translationFieldWrap', 'newTranslation', 'textarea', {
+          required: false,
+          rows: 5,
+          placeholder: 'Tradução linha por linha ou estrofe...'
+        });
+        const pEl = swapFieldTag('pronFieldWrap', 'newPron', 'textarea', {
+          required: false,
+          rows: 5,
+          placeholder: 'Pronúncia aproximada por linha...'
+        });
+        const trWrap = document.getElementById('translationFieldWrap');
+        const pronWrap = document.getElementById('pronFieldWrap');
+        if (trWrap) trWrap.classList.add('wide');
+        if (pronWrap) pronWrap.classList.add('wide');
+
+        if (forceValues) {
+          if (eEl && typeof forceValues.english === 'string') eEl.value = forceValues.english;
+          if (tEl && typeof forceValues.translation === 'string') tEl.value = forceValues.translation;
+          if (pEl && typeof forceValues.pron === 'string') pEl.value = forceValues.pron;
+        }
+      } else {
+        engLabel.textContent = 'Frase em inglês *';
+        trLabel.textContent = 'Tradução em português *';
+        pronLabel.textContent = 'Pronúncia aproximada';
+
+        const eEl = swapFieldTag('englishFieldWrap', 'newEnglish', 'input', {
+          required: true,
+          placeholder: 'Ex.: Could you help me?'
+        });
+        const tEl = swapFieldTag('translationFieldWrap', 'newTranslation', 'input', {
+          required: true,
+          placeholder: 'Ex.: Você poderia me ajudar?'
+        });
+        const pEl = swapFieldTag('pronFieldWrap', 'newPron', 'input', {
+          required: false,
+          placeholder: 'Ex.: Kud iú rélp mi'
+        });
+        const trWrap = document.getElementById('translationFieldWrap');
+        const pronWrap = document.getElementById('pronFieldWrap');
+        if (trWrap) trWrap.classList.remove('wide');
+        if (pronWrap) pronWrap.classList.remove('wide');
+
+        if (forceValues) {
+          if (eEl && typeof forceValues.english === 'string') eEl.value = forceValues.english;
+          if (tEl && typeof forceValues.translation === 'string') tEl.value = forceValues.translation;
+          if (pEl && typeof forceValues.pron === 'string') pEl.value = forceValues.pron;
+        }
+      }
+    }
+
+    document.getElementById('activityType').addEventListener('change', e => {
+      applyActivityTypeFields(e.target.value);
+    });
+
     function resetForm() {
       editingId = null;
+      document.getElementById('activityType').value = 'phrase';
+      document.getElementById('newSpeechMode').value = 'natural';
+      applyActivityTypeFields('phrase', { english: '', translation: '', pron: '' });
       document.getElementById('phraseForm').reset();
+      document.getElementById('activityType').value = 'phrase';
+      document.getElementById('newSpeechMode').value = 'natural';
       document.getElementById('formTitle').textContent = '➕ Adicionar Nova Atividade';
       document.getElementById('savePhraseBtn').textContent = '＋ Salvar atividade';
       document.getElementById('cancelEditBtn').style.display = 'none';
@@ -1942,20 +2373,27 @@
       const item = customPhrases.find(x => x.id === id);
       if (!item) return;
       editingId = id;
+      const type = item.activityType === 'song' ? 'song' : 'phrase';
       openSubview('view-add');
       document.getElementById('formTitle').textContent = '✎ Editar Atividade';
-      document.getElementById('newEnglish').value = item.english;
-      document.getElementById('newTranslation').value = item.translation;
-      document.getElementById('newPron').value = item.pron || '';
+      document.getElementById('activityType').value = type;
+      document.getElementById('newSpeechMode').value = item.speechMode || 'natural';
+      applyActivityTypeFields(type, {
+        english: item.english || '',
+        translation: item.translation || '',
+        pron: item.pron || ''
+      });
       document.getElementById('newCategory').value = item.category;
+      document.getElementById('newCategoryName').value = '';
       document.getElementById('savePhraseBtn').textContent = 'Salvar alterações';
       document.getElementById('cancelEditBtn').style.display = 'inline-flex';
       document.getElementById('formMessage').textContent =
-        'Editando frase. Se não escolher outro arquivo de áudio, o atual será mantido.';
+        'Editando atividade. Se não escolher outro arquivo de áudio, o atual será mantido.';
     }
 
     async function removePhrase(id) {
-      if (!confirm('Deseja excluir esta frase e o áudio associado?')) return;
+      if (!confirm('Deseja excluir esta atividade e o áudio associado?')) return;
+      stopAudioAndSpeech();
       customPhrases = customPhrases.filter(x => x.id !== id);
       favorites = favorites.filter(x => x !== id);
       await saveStorage();
@@ -1966,9 +2404,25 @@
 
     document.getElementById('phraseForm').addEventListener('submit', async e => {
       e.preventDefault();
-      const english = document.getElementById('newEnglish').value.trim();
-      const translation = document.getElementById('newTranslation').value.trim();
-      const pron = document.getElementById('newPron').value.trim();
+      const activityType = document.getElementById('activityType').value === 'song' ? 'song' : 'phrase';
+      const speechMode = document.getElementById('newSpeechMode').value || 'natural';
+      const rawEnglish = document.getElementById('newEnglish').value;
+      const rawTranslation = document.getElementById('newTranslation').value;
+      const rawPron = document.getElementById('newPron').value;
+
+      const english = activityType === 'song' ? rawEnglish.trim() : rawEnglish.trim();
+      const translation = activityType === 'song' ? rawTranslation.trim() : rawTranslation.trim();
+      const pron = activityType === 'song' ? rawPron.trim() : rawPron.trim();
+
+      if (!english) {
+        document.getElementById('formMessage').textContent = 'Preencha o conteúdo em inglês.';
+        return;
+      }
+      if (activityType === 'phrase' && !translation) {
+        document.getElementById('formMessage').textContent = 'Preencha a tradução em português.';
+        return;
+      }
+
       let category = document.getElementById('newCategory').value;
       const typedCategory = document.getElementById('newCategoryName').value.trim();
 
@@ -1984,7 +2438,7 @@
 
       const file = document.getElementById('newAudio').files[0];
       const id = editingId || ('user_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8));
-      const record = { id, category, english, translation, pron };
+      const record = { id, category, english, translation, pron, activityType, speechMode };
 
       if (editingId) {
         const idx = customPhrases.findIndex(x => x.id === editingId);
@@ -1999,7 +2453,7 @@
         try {
           await audioSave(id, file);
         } catch (err) {
-          alert('Frase salva, mas não foi possível armazenar o arquivo de áudio no navegador.');
+          alert('Atividade salva, mas não foi possível armazenar o arquivo de áudio no navegador.');
         }
       }
 
@@ -2089,7 +2543,7 @@
     document.getElementById('btnExportJson').addEventListener('click', () => {
       const payload = {
         app: 'InglesFalado',
-        version: 1,
+        version: 2,
         exportedAt: new Date().toISOString(),
         customPhrases,
         customCategories,
@@ -2105,12 +2559,12 @@
 
     document.getElementById('btnExportCustomOnlyJson').addEventListener('click', () => {
       if (!customPhrases.length) {
-        showToolsMessage('Você ainda não possui frases criadas para exportar.', true);
+        showToolsMessage('Você ainda não possui frases ou letras criadas para exportar.', true);
         return;
       }
       const payload = {
         app: 'InglesFalado',
-        version: 1,
+        version: 2,
         exportedAt: new Date().toISOString(),
         customPhrases,
         customCategories: [...new Set(customPhrases.map(p => p.category))]
@@ -2120,16 +2574,18 @@
         JSON.stringify(payload, null, 2),
         'application/json;charset=utf-8'
       );
-      showToolsMessage(customPhrases.length + ' frase(s) criada(s) exportada(s).');
+      showToolsMessage(customPhrases.length + ' atividade(s) criada(s) exportada(s).');
     });
 
     document.getElementById('btnExportCsv').addEventListener('click', () => {
       const all = getAllItems();
       const esc = v => '"' + String(v || '').replace(/"/g, '""') + '"';
-      const lines = ['Categoria;Ingles;Portugues;Pronuncia;Origem;Favorita'];
+      const lines = ['Categoria;Tipo;ModoFala;Ingles;Portugues;Pronuncia;Origem;Favorita'];
       all.forEach(item => {
         lines.push([
           esc(item.category),
+          esc(item.activityType === 'song' ? 'Musica / Letra' : 'Frase Curta'),
+          esc(SPEECH_MODE_LABELS[item.speechMode] || item.speechMode || 'Natural (1.0x)'),
           esc(item.english),
           esc(item.translation),
           esc(item.pron),
@@ -2142,7 +2598,7 @@
         '\uFEFF' + lines.join('\n'),
         'text/csv;charset=utf-8'
       );
-      showToolsMessage('Planilha CSV gerada com ' + all.length + ' frase(s).');
+      showToolsMessage('Planilha CSV gerada com ' + all.length + ' item(ns).');
     });
 
     document.getElementById('btnTriggerImport').addEventListener('click', () => {
@@ -2173,17 +2629,19 @@
         }
 
         const validPhrases = importedPhrases
-          .filter(p => p && typeof p.english === 'string' && typeof p.translation === 'string' && p.english.trim() && p.translation.trim())
+          .filter(p => p && typeof p.english === 'string' && p.english.trim() && (typeof p.translation === 'string' || p.activityType === 'song'))
           .map((p, i) => ({
             id: p.id || ('user_imp_' + Date.now() + '_' + i),
             category: (p.category && String(p.category).trim()) || 'Importadas',
             english: p.english.trim(),
-            translation: p.translation.trim(),
-            pron: p.pron ? String(p.pron).trim() : ''
+            translation: typeof p.translation === 'string' ? p.translation.trim() : '',
+            pron: p.pron ? String(p.pron).trim() : '',
+            activityType: p.activityType === 'song' ? 'song' : 'phrase',
+            speechMode: p.speechMode && SPEECH_MODE_LABELS[p.speechMode] ? p.speechMode : 'natural'
           }));
 
         if (!validPhrases.length && !importedFavs.length) {
-          showToolsMessage('Nenhuma frase válida encontrada no arquivo .json.', true);
+          showToolsMessage('Nenhuma frase ou letra válida encontrada no arquivo .json.', true);
           return;
         }
 
@@ -2195,7 +2653,7 @@
           populateCategorySelects();
           renderPracticeCard();
           renderSearchList();
-          showToolsMessage('Importação concluída: ' + validPhrases.length + ' frase(s) restaurada(s).');
+          showToolsMessage('Importação concluída: ' + validPhrases.length + ' atividade(s) restaurada(s).');
         } else {
           const existingKeys = new Set(customPhrases.map(p => (p.english + '|' + p.translation).toLowerCase()));
           let addedCount = 0;
@@ -2218,7 +2676,7 @@
           populateCategorySelects();
           renderPracticeCard();
           renderSearchList();
-          showToolsMessage('Importação concluída: ' + addedCount + ' nova(s) frase(s) adicionada(s).');
+          showToolsMessage('Importação concluída: ' + addedCount + ' nova(s) atividade(s) adicionada(s).');
         }
       } catch (err) {
         console.warn(err);
