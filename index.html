@@ -7,25 +7,29 @@
   <title>Inglês Falado — App de Prática</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #eef2ff;
       --surface: #ffffff;
       --navy: #0f172a;
-      --navy-2: #1e293b;
+      --navy-2: #1e1b4b;
       --primary: #2563eb;
       --primary-dark: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --accent: #0ea5e9;
-      --success: #16a34a;
-      --success-soft: #dcfce7;
+      --primary-soft: #e0e7ff;
+      --accent: #06b6d4;
+      --teal: #0284c7;
+      --teal-soft: #e0f2fe;
+      --violet: #4f46e5;
+      --violet-soft: #ede9fe;
+      --success: #059669;
+      --success-soft: #d1fae5;
       --warning: #d97706;
       --warning-soft: #fef3c7;
-      --danger: #dc2626;
-      --danger-soft: #fee2e2;
+      --danger: #e11d48;
+      --danger-soft: #ffe4e6;
       --ink: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
+      --muted: #475569;
+      --border: #dbeafe;
       --radius: 18px;
-      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow: 0 12px 28px -6px rgba(30, 58, 138, 0.10), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
     }
 
     * {
@@ -1035,6 +1039,232 @@
       color: var(--primary);
       background: var(--primary-soft);
     }
+
+    /* ================= ESTILO VIBRANTE PROFISSIONAL (TELAS DE ESTUDO) ================= */
+    #screen-app {
+      background:
+        radial-gradient(circle at top right, rgba(6, 182, 212, 0.14), transparent 36%),
+        radial-gradient(circle at 12% 22%, rgba(79, 70, 229, 0.10), transparent 40%),
+        linear-gradient(180deg, #eef2ff 0%, #f8fafc 48%, #eff6ff 100%);
+    }
+
+    #screen-app .topbar {
+      background: linear-gradient(125deg, #1e1b4b 0%, #1d4ed8 58%, #0284c7 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 24px rgba(29, 78, 216, 0.22);
+    }
+
+    #screen-app .icon-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    #screen-app .sync-pill.online {
+      background: rgba(16, 185, 129, 0.28);
+      color: #d1fae5;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+    }
+
+    #screen-app .welcome-banner {
+      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-left: 5px solid var(--violet);
+    }
+
+    #screen-app .hub-card {
+      border: 1px solid #c7d2fe;
+      background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+    }
+
+    #screen-app .hub-card:hover {
+      border-color: var(--violet);
+      box-shadow: 0 16px 32px -8px rgba(79, 70, 229, 0.18);
+    }
+
+    #screen-app .hub-cta {
+      color: var(--violet);
+    }
+
+    #screen-app .tip-box {
+      background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+      border: 1px solid #f59e0b;
+      color: #78350f;
+    }
+
+    #screen-app .btn-primary {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -3px rgba(37, 99, 235, 0.42);
+    }
+
+    #screen-app .btn-primary:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #4338ca 100%);
+    }
+
+    #screen-app .btn-soft {
+      background: linear-gradient(135deg, #e0f2fe 0%, #e0e7ff 100%);
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+    }
+
+    #screen-app .btn-secondary {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+    }
+
+    #screen-app .btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -3px rgba(5, 150, 105, 0.35);
+    }
+
+    #screen-app .btn-danger {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 14px -3px rgba(225, 29, 72, 0.32);
+    }
+
+    #screen-app input,
+    #screen-app select,
+    #screen-app textarea {
+      border: 1.5px solid #c7d2fe;
+      background: #ffffff;
+      box-shadow: 0 2px 6px rgba(30, 58, 138, 0.04);
+    }
+
+    #screen-app input:focus,
+    #screen-app select:focus,
+    #screen-app textarea:focus {
+      outline: 3px solid rgba(79, 70, 229, 0.22);
+      border-color: var(--violet);
+    }
+
+    #screen-app .progress-wrap,
+    #screen-app .practice-mode-bar {
+      background: #ffffff;
+      border: 1px solid #c7d2fe;
+    }
+
+    #screen-app .progress-bar {
+      background: #e0e7ff;
+    }
+
+    #screen-app .progress-fill {
+      background: linear-gradient(90deg, #2563eb 0%, #06b6d4 55%, #10b981 100%);
+    }
+
+    #screen-app .flashcard {
+      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      border: 1.5px solid #c7d2fe;
+      box-shadow: 0 18px 36px -10px rgba(30, 58, 138, 0.14);
+    }
+
+    #screen-app .badge-cat {
+      background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+      color: #1d4ed8;
+      border: 1px solid #93c5fd;
+    }
+
+    #screen-app .badge-song {
+      background: linear-gradient(135deg, #ede9fe 0%, #fae8ff 100%);
+      color: #6d28d9;
+      border: 1px solid #c4b5fd;
+    }
+
+    #screen-app .fav-toggle.is-fav {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border-color: #f59e0b;
+      color: #92400e;
+    }
+
+    #screen-app .fc-english {
+      color: #0f172a;
+    }
+
+    #screen-app .fc-pron {
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    #screen-app .fc-translation-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+      border: 1.5px solid #a5b4fc;
+    }
+
+    #screen-app .fc-translation-text {
+      color: #1e1b4b;
+    }
+
+    #screen-app .fc-translation-hint {
+      color: #4338ca;
+      font-weight: 600;
+    }
+
+    #screen-app .phrase-card {
+      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+      border: 1.5px solid #dbeafe;
+      border-left: 4px solid #2563eb;
+      box-shadow: 0 8px 20px -6px rgba(30, 58, 138, 0.08);
+    }
+
+    #screen-app .cat-label {
+      color: #1d4ed8;
+    }
+
+    #screen-app .user-pill {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    #screen-app .song-pill {
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+    }
+
+    #screen-app .card-pron {
+      color: #92400e;
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      padding: 6px 10px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    #screen-app .card-pron.lyrics-scroll {
+      display: block;
+    }
+
+    #screen-app .card-translation {
+      color: #1e293b;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    #screen-app .form-card,
+    #screen-app .tool-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      border: 1.5px solid #c7d2fe;
+    }
+
+    #screen-app .bottom-nav {
+      background: rgba(255, 255, 255, 0.98);
+      border-top: 1.5px solid #c7d2fe;
+      box-shadow: 0 -6px 20px rgba(30, 58, 138, 0.08);
+    }
+
+    #screen-app .nav-item.active {
+      color: #1d4ed8;
+      background: linear-gradient(135deg, #dbeafe 0%, #e0e7ff 100%);
+      box-shadow: inset 0 0 0 1px #93c5fd;
+    }
+
   </style>
 </head>
 <body>
@@ -1192,12 +1422,15 @@
             <button type="button" class="fav-toggle" id="fcFavBtn">☆ Favoritar</button>
           </div>
 
-          <div class="fc-english" id="fcEnglish">Hi!</div>
+          <div class="fc-english" id="fcEnglish" title="Toque na palavra ou frase para ocultar/mostrar a tradução" style="cursor:pointer;">Hi!</div>
+          <div style="display:flex;justify-content:center;gap:8px;margin-bottom:12px;">
+            <button type="button" class="btn btn-secondary" id="btnToggleBelowWord" style="padding:6px 12px;font-size:12px;">🙈 Ocultar tradução</button>
+          </div>
           <div class="fc-pron" id="fcPron">Pronúncia: Rái</div>
 
           <div class="fc-translation-box" id="fcTranslationBox" title="Toque para ocultar/mostrar tradução">
             <div class="fc-translation-text" id="fcTranslation">Oi!</div>
-            <div class="fc-translation-hint" id="fcHint">Toque para ocultar tradução e testar sua memória</div>
+            <div class="fc-translation-hint" id="fcHint">Toque na palavra/frase, no botão abaixo ou aqui para ocultar/revelar</div>
           </div>
 
           <div class="fc-audio-row">
@@ -1625,7 +1858,7 @@
     let activeObjectUrl = null;
     let currentSubview = 'view-hub';
     let practiceIndex = 0;
-    let hideTranslation = false;
+    let hideTranslation = true;
     let onlyFavorites = false;
     let onlyCustom = false;
 
@@ -1737,48 +1970,99 @@
       return voices.find(x => /^en-US$/i.test(x.lang)) || voices.find(x => /^en/i.test(x.lang)) || null;
     }
 
+    function playFallbackTts(text, rate, token, onDone) {
+      if (token !== playbackToken) return;
+      try {
+        if (activeAudio) {
+          try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (e) {}
+          activeAudio = null;
+        }
+        const safeText = String(text || '').slice(0, 180);
+        const audio = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q=' + encodeURIComponent(safeText));
+        activeAudio = audio;
+        audio.playbackRate = Math.max(0.5, Math.min(1.5, Number(rate) || 1.0));
+        audio.onended = () => {
+          if (activeAudio === audio) activeAudio = null;
+          if (token === playbackToken && typeof onDone === 'function') onDone();
+        };
+        audio.onerror = () => {
+          if (activeAudio === audio) activeAudio = null;
+          if (token === playbackToken && typeof onDone === 'function') onDone();
+        };
+        const p = audio.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(() => {
+            if (activeAudio === audio) activeAudio = null;
+            if (token === playbackToken && typeof onDone === 'function') onDone();
+          });
+        }
+      } catch (e) {
+        if (token === playbackToken && typeof onDone === 'function') onDone();
+      }
+    }
+
     function speakSingleUtterance(text, rate, pitch, token, onDone) {
       if (token !== playbackToken) return;
+      const cleanText = String(text || '').trim();
+      if (!cleanText) {
+        if (typeof onDone === 'function') onDone();
+        return;
+      }
+
       if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
         try {
-          const u = new SpeechSynthesisUtterance(text);
+          try { speechSynthesis.resume(); } catch (e) {}
+          const u = new SpeechSynthesisUtterance(cleanText);
           u.lang = 'en-US';
-          u.rate = rate;
-          u.pitch = pitch;
+          u.rate = Math.max(0.1, Math.min(2.0, Number(rate) || 1.0));
+          u.pitch = Math.max(0.1, Math.min(2.0, Number(pitch) || 1.0));
           const v = pickEnglishVoice();
           if (v) u.voice = v;
-          u.onend = () => {
+
+          let settled = false;
+          let started = false;
+          const finish = () => {
+            if (settled) return;
+            settled = true;
             if (token === playbackToken && typeof onDone === 'function') onDone();
           };
+
+          u.onstart = () => { started = true; };
+          u.onend = finish;
           u.onerror = () => {
-            if (token === playbackToken && typeof onDone === 'function') onDone();
+            if (settled) return;
+            settled = true;
+            playFallbackTts(cleanText, rate, token, onDone);
           };
+
           speechSynthesis.speak(u);
+
+          // Em alguns WebViews/Android, speechSynthesis.speak não dispara nem onstart nem onend
+          setTimeout(() => {
+            if (token !== playbackToken || settled) return;
+            if (!started && !speechSynthesis.speaking && !speechSynthesis.pending) {
+              settled = true;
+              playFallbackTts(cleanText, rate, token, onDone);
+            }
+          }, 450);
           return;
         } catch (e) {
           console.warn(e);
         }
       }
-      try {
-        activeAudio = new Audio('https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q=' + encodeURIComponent(text));
-        activeAudio.playbackRate = rate;
-        activeAudio.onended = () => {
-          if (token === playbackToken && typeof onDone === 'function') onDone();
-        };
-        activeAudio.onerror = () => {
-          alert('Não foi possível carregar o áudio online. Verifique a internet.');
-        };
-        const p = activeAudio.play();
-        if (p && p.catch) p.catch(() => alert('O áudio foi bloqueado. Tente novamente.'));
-      } catch (e) {
-        alert('Não foi possível iniciar o áudio.');
-      }
+
+      playFallbackTts(cleanText, rate, token, onDone);
     }
 
     function speakWithMode(text, mode, token) {
       if (token !== playbackToken) return;
       if ('speechSynthesis' in window) {
-        try { speechSynthesis.cancel(); } catch (e) {}
+        try {
+          if (speechSynthesis.speaking || speechSynthesis.pending) {
+            speechSynthesis.cancel();
+          }
+          speechSynthesis.resume();
+        } catch (e) {}
       }
 
       if (mode === 'line_by_line') {
@@ -2063,13 +2347,16 @@
 
       const trText = document.getElementById('fcTranslation');
       const trHint = document.getElementById('fcHint');
+      const toggleTrBtn = document.getElementById('btnToggleBelowWord');
       trText.classList.toggle('lyrics-translation', isSong);
       if (hideTranslation) {
         trText.textContent = isSong ? '••••••••••••••••••••••••••••\n••••••••••••••••••••••••••••' : '••••••••••••••••••••';
-        trHint.textContent = 'Tradução oculta · Toque aqui para revelar';
+        trHint.textContent = 'Tradução oculta · Toque aqui ou no botão para revelar';
+        if (toggleTrBtn) toggleTrBtn.textContent = '👁 Mostrar tradução';
       } else {
-        trText.textContent = current.translation;
-        trHint.textContent = 'Toque para ocultar tradução e testar sua memória';
+        trText.textContent = current.translation || 'Sem tradução cadastrada.';
+        trHint.textContent = 'Toque na palavra/frase, no botão abaixo ou aqui para ocultar/revelar';
+        if (toggleTrBtn) toggleTrBtn.textContent = '🙈 Ocultar tradução';
       }
 
       const modeSelect = document.getElementById('practiceSpeechMode');
@@ -2111,6 +2398,17 @@
         practiceIndex = next;
         renderPracticeCard();
       }
+    });
+
+    document.getElementById('fcEnglish').addEventListener('click', () => {
+      hideTranslation = !hideTranslation;
+      renderPracticeCard();
+    });
+
+    document.getElementById('btnToggleBelowWord').addEventListener('click', (e) => {
+      e.stopPropagation();
+      hideTranslation = !hideTranslation;
+      renderPracticeCard();
     });
 
     document.getElementById('fcTranslationBox').addEventListener('click', () => {
@@ -2177,10 +2475,21 @@
         const en = document.createElement('div');
         en.className = 'card-english' + (isSong ? ' lyrics-scroll' : '');
         en.textContent = p.english;
+        en.style.cursor = 'pointer';
+        en.title = 'Toque na palavra/frase para ocultar ou mostrar a tradução';
+        en.onclick = () => {
+          if (!window._revealedSearchTranslations) window._revealedSearchTranslations = {};
+          window._revealedSearchTranslations[p.uid] = !window._revealedSearchTranslations[p.uid];
+          renderSearchList();
+        };
 
+        const trRevealedForCard = Boolean(window._revealedSearchTranslations && window._revealedSearchTranslations[p.uid]);
+        const trHiddenForCard = !trRevealedForCard;
         const tr = document.createElement('div');
         tr.className = 'card-translation' + (isSong ? ' lyrics-scroll' : '');
-        tr.textContent = p.translation;
+        tr.textContent = trHiddenForCard
+          ? (isSong ? '••••••••••••••••••••••••••••\n••••••••••••••••••••••••••••' : '••••••••••••••••••••')
+          : (p.translation || 'Sem tradução cadastrada.');
 
         const pr = document.createElement('p');
         pr.className = 'card-pron' + (isSong ? ' lyrics-scroll' : '');
@@ -2207,7 +2516,17 @@
         stopBtn.textContent = '⏹ Parar';
         stopBtn.onclick = stopAudioAndSpeech;
 
-        actions.append(slow, normal, stopBtn);
+        const hideCardTrBtn = document.createElement('button');
+        hideCardTrBtn.type = 'button';
+        hideCardTrBtn.className = 'btn btn-secondary';
+        hideCardTrBtn.textContent = trHiddenForCard ? '👁 Ver tradução' : '🙈 Ocultar trad.';
+        hideCardTrBtn.onclick = () => {
+          if (!window._revealedSearchTranslations) window._revealedSearchTranslations = {};
+          window._revealedSearchTranslations[p.uid] = !window._revealedSearchTranslations[p.uid];
+          renderSearchList();
+        };
+
+        actions.append(slow, normal, stopBtn, hideCardTrBtn);
 
         if (p.custom) {
           const edit = document.createElement('button');
@@ -2683,6 +3002,12 @@
         showToolsMessage('Não foi possível importar. Escolha um arquivo .json válido.', true);
       }
     });
+
+    if ('speechSynthesis' in window && typeof speechSynthesis.addEventListener === 'function') {
+      speechSynthesis.addEventListener('voiceschanged', () => {
+        pickEnglishVoice();
+      });
+    }
 
     populateCategorySelects();
     updateMetrics();
