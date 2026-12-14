@@ -39,12 +39,20 @@
       color: var(--ink);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
+      min-height: 100vh;
       min-height: 100dvh;
+    }
+
+    button {
+      font-family: inherit;
+      touch-action: manipulation;
+      user-select: none;
     }
 
     /* Gerenciamento de Telas */
     .screen {
       display: none;
+      min-height: 100vh;
       min-height: 100dvh;
       animation: fadeIn 0.25s ease;
     }
@@ -66,7 +74,7 @@
       justify-content: space-between;
       padding: 28px 20px 32px;
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     #screen-home::before {
@@ -79,6 +87,7 @@
       top: -80px;
       right: -80px;
       pointer-events: none;
+      z-index: 0;
     }
 
     .home-top {
@@ -88,7 +97,8 @@
       max-width: 680px;
       width: 100%;
       margin: 0 auto;
-      z-index: 1;
+      z-index: 2;
+      position: relative;
       gap: 8px;
       flex-wrap: wrap;
     }
@@ -112,7 +122,8 @@
       width: 100%;
       margin: auto;
       text-align: center;
-      z-index: 1;
+      z-index: 2;
+      position: relative;
       padding: 24px 0;
     }
 
@@ -150,13 +161,37 @@
       gap: 10px;
       max-width: 480px;
       margin: 0 auto 32px;
+      position: relative;
+      z-index: 3;
     }
 
     .metric-pill {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 16px;
       padding: 12px 8px;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+
+    .metric-pill * {
+      pointer-events: none;
+    }
+
+    .metric-pill:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .metric-pill:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.25);
     }
 
     .metric-pill strong {
@@ -188,8 +223,14 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
+      position: relative;
+      z-index: 3;
       box-shadow: 0 14px 30px rgba(15, 23, 42, 0.3);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-enter * {
+      pointer-events: none;
     }
 
     .btn-enter:active {
@@ -200,7 +241,8 @@
       text-align: center;
       font-size: 12px;
       color: #93c5fd;
-      z-index: 1;
+      z-index: 2;
+      position: relative;
     }
 
     /* ================= TELA 2: APP / ÁREA SECUNDÁRIA ================= */
@@ -266,6 +308,10 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+    }
+
+    .icon-btn * {
+      pointer-events: none;
     }
 
     .icon-btn:active {
@@ -340,6 +386,7 @@
     }
 
     .hub-card {
+      width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
@@ -352,6 +399,12 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hub-card * {
+      pointer-events: none;
     }
 
     .hub-card:hover {
@@ -411,10 +464,6 @@
     }
 
     /* Botões Gerais e Inputs */
-    button {
-      font-family: inherit;
-    }
-
     .btn {
       border: 0;
       border-radius: 12px;
@@ -427,6 +476,10 @@
       justify-content: center;
       gap: 6px;
       transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn * {
+      pointer-events: none;
     }
 
     .btn:active {
@@ -555,6 +608,10 @@
       color: var(--muted);
     }
 
+    .fav-toggle * {
+      pointer-events: none;
+    }
+
     .fav-toggle.is-fav {
       background: #fef3c7;
       border-color: #f59e0b;
@@ -586,6 +643,10 @@
       padding: 14px;
       margin-bottom: 20px;
       cursor: pointer;
+    }
+
+    .fc-translation-box * {
+      pointer-events: none;
     }
 
     .fc-translation-text {
@@ -835,6 +896,10 @@
       cursor: pointer;
     }
 
+    .nav-item * {
+      pointer-events: none;
+    }
+
     .nav-item span.nav-ico {
       font-size: 18px;
       line-height: 1;
@@ -863,21 +928,21 @@
       </p>
 
       <div class="home-metrics">
-        <div class="metric-pill">
+        <button type="button" class="metric-pill" id="btnMetricAll" onclick="window.openMetricFilter && window.openMetricFilter('all')">
           <strong id="metricTotal">200</strong>
           <span>Frases</span>
-        </div>
-        <div class="metric-pill">
+        </button>
+        <button type="button" class="metric-pill" id="btnMetricCustom" onclick="window.openMetricFilter && window.openMetricFilter('custom')">
           <strong id="metricCustom">0</strong>
           <span>Criadas</span>
-        </div>
-        <div class="metric-pill">
+        </button>
+        <button type="button" class="metric-pill" id="btnMetricFavs" onclick="window.openMetricFilter && window.openMetricFilter('favorites')">
           <strong id="metricFavs">0</strong>
           <span>Favoritas</span>
-        </div>
+        </button>
       </div>
 
-      <button class="btn-enter" id="btnStartApp">
+      <button type="button" class="btn-enter" id="btnStartApp" onclick="window.enterAppHub && window.enterAppHub()">
         <span>Acessar Painel de Estudos</span>
         <span>→</span>
       </button>
@@ -893,7 +958,7 @@
     <header class="topbar">
       <div class="topbar-inner">
         <div class="topbar-left">
-          <button class="icon-btn" id="btnBackControl" title="Voltar">←</button>
+          <button type="button" class="icon-btn" id="btnBackControl" title="Voltar">←</button>
           <div class="topbar-title">
             <h2 id="topbarHeading">Painel de Acesso</h2>
             <p id="topbarSub">Escolha uma atividade para continuar</p>
@@ -901,7 +966,7 @@
         </div>
         <div class="topbar-right">
           <span class="sync-pill" id="firebaseStatus">Local</span>
-          <button class="icon-btn" id="btnHomeQuick" title="Tela Principal">🏠</button>
+          <button type="button" class="icon-btn" id="btnHomeQuick" title="Tela Principal">🏠</button>
         </div>
       </div>
     </header>
@@ -917,7 +982,7 @@
         </div>
 
         <div class="hub-grid">
-          <button class="hub-card" data-open="view-practice">
+          <button type="button" class="hub-card" data-open="view-practice" onclick="window.openSubview && window.openSubview('view-practice')">
             <div class="hub-icon practice">🎯</div>
             <div>
               <h4>Começar a Praticar</h4>
@@ -926,7 +991,7 @@
             <span class="hub-cta">Iniciar treino →</span>
           </button>
 
-          <button class="hub-card" data-open="view-search">
+          <button type="button" class="hub-card" data-open="view-search" onclick="window.openSubview && window.openSubview('view-search')">
             <div class="hub-icon search">🔍</div>
             <div>
               <h4>Fazer Pesquisas</h4>
@@ -935,7 +1000,7 @@
             <span class="hub-cta">Abrir biblioteca →</span>
           </button>
 
-          <button class="hub-card" data-open="view-add">
+          <button type="button" class="hub-card" data-open="view-add" onclick="window.openSubview && window.openSubview('view-add')">
             <div class="hub-icon add">➕</div>
             <div>
               <h4>Adicionar Atividades</h4>
@@ -944,7 +1009,7 @@
             <span class="hub-cta">Cadastrar agora →</span>
           </button>
 
-          <button class="hub-card" data-open="view-tools">
+          <button type="button" class="hub-card" data-open="view-tools" onclick="window.openSubview && window.openSubview('view-tools')">
             <div class="hub-icon tools">🧰</div>
             <div>
               <h4>Ferramentas</h4>
@@ -965,7 +1030,7 @@
           <select id="practiceCategory">
             <option value="">Todas as categorias</option>
           </select>
-          <button class="btn btn-soft" id="btnShufflePractice" title="Frase aleatória">🎲 Aleatória</button>
+          <button type="button" class="btn btn-soft" id="btnShufflePractice" title="Frase aleatória">🎲 Aleatória</button>
         </div>
 
         <div class="progress-wrap">
@@ -981,7 +1046,7 @@
         <div class="flashcard" id="flashcardBox">
           <div class="flashcard-top">
             <span class="badge-cat" id="fcCategory">CATEGORIA</span>
-            <button class="fav-toggle" id="fcFavBtn">☆ Favoritar</button>
+            <button type="button" class="fav-toggle" id="fcFavBtn">☆ Favoritar</button>
           </div>
 
           <div class="fc-english" id="fcEnglish">Hi!</div>
@@ -993,13 +1058,13 @@
           </div>
 
           <div class="fc-audio-row">
-            <button class="btn btn-primary" id="fcSlowBtn">🐢 Ouvir devagar</button>
-            <button class="btn btn-soft" id="fcNormalBtn">▶ Ouvir natural</button>
+            <button type="button" class="btn btn-primary" id="fcSlowBtn">🐢 Ouvir devagar</button>
+            <button type="button" class="btn btn-soft" id="fcNormalBtn">▶ Ouvir natural</button>
           </div>
 
           <div class="fc-nav-row">
-            <button class="btn btn-secondary" id="fcPrevBtn">← Anterior</button>
-            <button class="btn btn-primary" id="fcNextBtn">Próxima →</button>
+            <button type="button" class="btn btn-secondary" id="fcPrevBtn">← Anterior</button>
+            <button type="button" class="btn btn-primary" id="fcNextBtn">Próxima →</button>
           </div>
         </div>
       </div>
@@ -1011,12 +1076,12 @@
           <select id="searchCategory">
             <option value="">Todas as categorias</option>
           </select>
-          <button class="btn btn-secondary" id="btnFilterFavs">★ Favoritas</button>
+          <button type="button" class="btn btn-secondary" id="btnFilterFavs">★ Favoritas</button>
         </div>
 
         <div class="stats-bar">
           <span id="searchStats">200 frase(s) encontradas</span>
-          <button class="btn btn-soft" style="padding:6px 10px;font-size:12px" data-open="view-add">+ Nova frase</button>
+          <button type="button" class="btn btn-soft" style="padding:6px 10px;font-size:12px" data-open="view-add" onclick="window.openSubview && window.openSubview('view-add')">+ Nova frase</button>
         </div>
 
         <div id="phraseList"></div>
@@ -1065,6 +1130,7 @@
           </form>
         </section>
       </div>
+
       <!-- SUB-TELA 4: FERRAMENTAS (IMPORTAR E EXPORTAR FRASES) -->
       <div id="view-tools" class="subview">
         <div class="welcome-banner">
@@ -1110,23 +1176,23 @@
 
     <!-- NAVEGAÇÃO INFERIOR -->
     <nav class="bottom-nav">
-      <button class="nav-item active" data-open="view-hub">
+      <button type="button" class="nav-item active" data-open="view-hub" onclick="window.openSubview && window.openSubview('view-hub')">
         <span class="nav-ico">⊞</span>
         <span>Menu</span>
       </button>
-      <button class="nav-item" data-open="view-practice">
+      <button type="button" class="nav-item" data-open="view-practice" onclick="window.openSubview && window.openSubview('view-practice')">
         <span class="nav-ico">🎯</span>
         <span>Praticar</span>
       </button>
-      <button class="nav-item" data-open="view-search">
+      <button type="button" class="nav-item" data-open="view-search" onclick="window.openSubview && window.openSubview('view-search')">
         <span class="nav-ico">🔍</span>
         <span>Pesquisar</span>
       </button>
-      <button class="nav-item" data-open="view-add">
+      <button type="button" class="nav-item" data-open="view-add" onclick="window.openSubview && window.openSubview('view-add')">
         <span class="nav-ico">➕</span>
         <span>Adicionar</span>
       </button>
-      <button class="nav-item" data-open="view-tools">
+      <button type="button" class="nav-item" data-open="view-tools" onclick="window.openSubview && window.openSubview('view-tools')">
         <span class="nav-ico">🧰</span>
         <span>Ferramentas</span>
       </button>
@@ -1373,9 +1439,19 @@
     const CATS_KEY = 'english_custom_categories_v1';
     const FAVS_KEY = 'english_fav_phrases_v1';
 
-    let customPhrases = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
-    let customCategories = JSON.parse(localStorage.getItem(CATS_KEY) || '[]');
-    let favorites = JSON.parse(localStorage.getItem(FAVS_KEY) || '[]');
+    let customPhrases = [];
+    let customCategories = [];
+    let favorites = [];
+
+    try {
+      customPhrases = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+      customCategories = JSON.parse(localStorage.getItem(CATS_KEY) || '[]');
+      favorites = JSON.parse(localStorage.getItem(FAVS_KEY) || '[]');
+    } catch (e) {
+      customPhrases = [];
+      customCategories = [];
+      favorites = [];
+    }
 
     let editingId = null;
     let activeAudio = null;
@@ -1383,6 +1459,13 @@
     let practiceIndex = 0;
     let hideTranslation = false;
     let onlyFavorites = false;
+    let onlyCustom = false;
+
+    function safeScrollTop() {
+      try {
+        window.scrollTo(0, 0);
+      } catch (e) {}
+    }
 
     function setFirebaseStatus(text, isOnline) {
       const el = document.getElementById('firebaseStatus');
@@ -1516,9 +1599,11 @@
     }
 
     function saveLocalOnly() {
-      localStorage.setItem(CUSTOM_KEY, JSON.stringify(customPhrases));
-      localStorage.setItem(CATS_KEY, JSON.stringify(customCategories));
-      localStorage.setItem(FAVS_KEY, JSON.stringify(favorites));
+      try {
+        localStorage.setItem(CUSTOM_KEY, JSON.stringify(customPhrases));
+        localStorage.setItem(CATS_KEY, JSON.stringify(customCategories));
+        localStorage.setItem(FAVS_KEY, JSON.stringify(favorites));
+      } catch (e) {}
     }
 
     async function syncToFirebase() {
@@ -1589,8 +1674,9 @@
 
     function goToScreen(screenId) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(screenId).classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+      safeScrollTop();
     }
 
     const viewMeta = {
@@ -1604,7 +1690,8 @@
     function openSubview(viewId) {
       currentSubview = viewId;
       document.querySelectorAll('.subview').forEach(v => v.classList.remove('active'));
-      document.getElementById(viewId).classList.add('active');
+      const target = document.getElementById(viewId);
+      if (target) target.classList.add('active');
 
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.open === viewId);
@@ -1616,8 +1703,17 @@
 
       if (viewId === 'view-practice') renderPracticeCard();
       if (viewId === 'view-search') renderSearchList();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      safeScrollTop();
     }
+
+    function enterAppHub() {
+      goToScreen('screen-app');
+      openSubview('view-hub');
+    }
+
+    window.goToScreen = goToScreen;
+    window.openSubview = openSubview;
+    window.enterAppHub = enterAppHub;
 
     function getPracticeItems() {
       const cat = document.getElementById('practiceCategory').value;
@@ -1702,6 +1798,7 @@
       const cat = document.getElementById('searchCategory').value;
       const items = getAllItems().filter(p => {
         if (cat && p.category !== cat) return false;
+        if (onlyCustom && !p.custom) return false;
         if (onlyFavorites && !favorites.includes(p.uid)) return false;
         if (!q) return true;
         return [p.category, p.english, p.translation, p.pron].join(' ').toLocaleLowerCase().includes(q);
@@ -1737,6 +1834,7 @@
         }
 
         const favBtn = document.createElement('button');
+        favBtn.type = 'button';
         favBtn.className = 'fav-toggle' + (isFav ? ' is-fav' : '');
         favBtn.textContent = isFav ? '★' : '☆';
         favBtn.title = 'Favoritar';
@@ -1760,11 +1858,13 @@
         actions.className = 'card-actions';
 
         const slow = document.createElement('button');
+        slow.type = 'button';
         slow.className = 'btn btn-primary';
         slow.textContent = '🐢 Devagar';
         slow.onclick = () => playPhraseAudio(p, 0.72);
 
         const normal = document.createElement('button');
+        normal.type = 'button';
         normal.className = 'btn btn-soft';
         normal.textContent = '▶ Natural';
         normal.onclick = () => playPhraseAudio(p, 1.0);
@@ -1773,11 +1873,13 @@
 
         if (p.custom) {
           const edit = document.createElement('button');
+          edit.type = 'button';
           edit.className = 'btn btn-secondary';
           edit.textContent = '✎ Editar';
           edit.onclick = () => startEdit(p.customId);
 
           const del = document.createElement('button');
+          del.type = 'button';
           del.className = 'btn btn-danger';
           del.textContent = 'Excluir';
           del.onclick = () => removePhrase(p.customId);
@@ -1792,11 +1894,40 @@
 
     document.getElementById('searchInput').addEventListener('input', renderSearchList);
     document.getElementById('searchCategory').addEventListener('change', renderSearchList);
-    document.getElementById('btnFilterFavs').addEventListener('click', e => {
-      onlyFavorites = !onlyFavorites;
-      e.currentTarget.className = onlyFavorites ? 'btn btn-primary' : 'btn btn-secondary';
+    function syncFavFilterBtn() {
+      const btn = document.getElementById('btnFilterFavs');
+      if (!btn) return;
+      btn.className = onlyFavorites ? 'btn btn-primary' : 'btn btn-secondary';
+      btn.textContent = onlyCustom ? '★ Criadas (on)' : '★ Favoritas';
+    }
+
+    function openMetricFilter(mode) {
+      onlyFavorites = (mode === 'favorites');
+      onlyCustom = (mode === 'custom');
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchCategory').value = '';
+      syncFavFilterBtn();
+      goToScreen('screen-app');
+      openSubview('view-search');
+      renderSearchList();
+    }
+
+    window.openMetricFilter = openMetricFilter;
+
+    document.getElementById('btnFilterFavs').addEventListener('click', () => {
+      if (onlyCustom) {
+        onlyCustom = false;
+        onlyFavorites = false;
+      } else {
+        onlyFavorites = !onlyFavorites;
+      }
+      syncFavFilterBtn();
       renderSearchList();
     });
+
+    document.getElementById('btnMetricAll').addEventListener('click', () => openMetricFilter('all'));
+    document.getElementById('btnMetricCustom').addEventListener('click', () => openMetricFilter('custom'));
+    document.getElementById('btnMetricFavs').addEventListener('click', () => openMetricFilter('favorites'));
 
     function resetForm() {
       editingId = null;
@@ -1879,11 +2010,6 @@
 
     document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
 
-    document.getElementById('btnStartApp').addEventListener('click', () => {
-      goToScreen('screen-app');
-      openSubview('view-hub');
-    });
-
     document.getElementById('btnHomeQuick').addEventListener('click', () => {
       goToScreen('screen-home');
     });
@@ -1896,8 +2022,13 @@
       }
     });
 
-    document.querySelectorAll('[data-open]').forEach(el => {
-      el.addEventListener('click', () => openSubview(el.dataset.open));
+    // Delegação global para qualquer [data-open] (cards do hub, botões e barra inferior)
+    document.addEventListener('click', e => {
+      const openBtn = e.target.closest('[data-open]');
+      if (openBtn) {
+        e.preventDefault();
+        openSubview(openBtn.dataset.open);
+      }
     });
 
     function listenFirebaseUpdates() {
@@ -1908,23 +2039,28 @@
 
       setFirebaseStatus('Firebase OK', true);
 
-      dbRef.on('value', snapshot => {
-        const data = snapshot.val();
-        if (!data) return;
+      try {
+        dbRef.on('value', snapshot => {
+          const data = snapshot.val();
+          if (!data) return;
 
-        if (Array.isArray(data.customPhrases)) customPhrases = data.customPhrases;
-        if (Array.isArray(data.customCategories)) customCategories = data.customCategories;
-        if (Array.isArray(data.favorites)) favorites = data.favorites;
+          if (Array.isArray(data.customPhrases)) customPhrases = data.customPhrases;
+          if (Array.isArray(data.customCategories)) customCategories = data.customCategories;
+          if (Array.isArray(data.favorites)) favorites = data.favorites;
 
-        saveLocalOnly();
-        populateCategorySelects();
-        updateMetrics();
-        renderPracticeCard();
-        renderSearchList();
-      }, err => {
-        console.warn('Erro ao escutar Realtime Database:', err);
+          saveLocalOnly();
+          populateCategorySelects();
+          updateMetrics();
+          renderPracticeCard();
+          renderSearchList();
+        }, err => {
+          console.warn('Erro ao escutar Realtime Database:', err);
+          setFirebaseStatus('Modo Local', false);
+        });
+      } catch (err) {
+        console.warn('Falha ao conectar ouvinte Firebase:', err);
         setFirebaseStatus('Modo Local', false);
-      });
+      }
     }
 
     function showToolsMessage(msg, isError = false) {
