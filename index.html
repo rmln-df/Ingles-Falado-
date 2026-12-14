@@ -153,27 +153,10 @@
     }
 
     .metric-pill {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 16px;
       padding: 12px 8px;
-      color: #ffffff;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.14s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .metric-pill:hover {
-      background: rgba(255, 255, 255, 0.2);
-      border-color: rgba(255, 255, 255, 0.45);
-      transform: translateY(-2px);
-    }
-
-    .metric-pill:active {
-      transform: scale(0.96);
     }
 
     .metric-pill strong {
@@ -352,7 +335,7 @@
 
     @media (min-width: 680px) {
       .hub-grid {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
@@ -393,6 +376,7 @@
     .hub-icon.practice { background: #dbeafe; color: #1d4ed8; }
     .hub-icon.search { background: #e0f2fe; color: #0369a1; }
     .hub-icon.add { background: #dcfce7; color: #15803d; }
+    .hub-icon.tools { background: #f3e8ff; color: #7e22ce; }
 
     .hub-card h4 {
       margin: 0 0 6px;
@@ -640,14 +624,8 @@
 
     @media (min-width: 640px) {
       .search-toolbar {
-        grid-template-columns: 1fr 200px auto;
+        grid-template-columns: 1fr 210px auto;
       }
-    }
-
-    .filter-chips {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
     }
 
     .stats-bar {
@@ -793,9 +771,53 @@
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
       z-index: 30;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .tools-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .tool-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tool-box h4 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .tool-box p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
     }
 
     .nav-item {
@@ -841,18 +863,18 @@
       </p>
 
       <div class="home-metrics">
-        <button type="button" class="metric-pill" id="btnMetricFrases" title="Ver todas as frases">
+        <div class="metric-pill">
           <strong id="metricTotal">200</strong>
           <span>Frases</span>
-        </button>
-        <button type="button" class="metric-pill" id="btnMetricCriadas" title="Ver minhas frases criadas">
+        </div>
+        <div class="metric-pill">
           <strong id="metricCustom">0</strong>
           <span>Criadas</span>
-        </button>
-        <button type="button" class="metric-pill" id="btnMetricFavoritas" title="Ver frases favoritas">
+        </div>
+        <div class="metric-pill">
           <strong id="metricFavs">0</strong>
           <span>Favoritas</span>
-        </button>
+        </div>
       </div>
 
       <button class="btn-enter" id="btnStartApp">
@@ -921,6 +943,15 @@
             </div>
             <span class="hub-cta">Cadastrar agora →</span>
           </button>
+
+          <button class="hub-card" data-open="view-tools">
+            <div class="hub-icon tools">🧰</div>
+            <div>
+              <h4>Ferramentas</h4>
+              <p>Importe e exporte frases em backup (.json) ou planilha (.csv).</p>
+            </div>
+            <span class="hub-cta">Abrir ferramentas →</span>
+          </button>
         </div>
 
         <div class="tip-box">
@@ -980,10 +1011,7 @@
           <select id="searchCategory">
             <option value="">Todas as categorias</option>
           </select>
-          <div class="filter-chips">
-            <button class="btn btn-secondary" id="btnFilterCustom">✎ Criadas</button>
-            <button class="btn btn-secondary" id="btnFilterFavs">★ Favoritas</button>
-          </div>
+          <button class="btn btn-secondary" id="btnFilterFavs">★ Favoritas</button>
         </div>
 
         <div class="stats-bar">
@@ -1037,6 +1065,47 @@
           </form>
         </section>
       </div>
+      <!-- SUB-TELA 4: FERRAMENTAS (IMPORTAR E EXPORTAR FRASES) -->
+      <div id="view-tools" class="subview">
+        <div class="welcome-banner">
+          <div>
+            <h3>🧰 Ferramentas de Frases</h3>
+            <p>Exporte backup das suas frases ou importe arquivos (.json) para restaurar/somar.</p>
+          </div>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-box">
+            <div>
+              <h4>📤 Exportar Frases</h4>
+              <p>Baixe backup completo (<b>.json</b>), apenas suas frases criadas (<b>.json</b>) ou planilha (<b>.csv</b>).</p>
+            </div>
+            <div class="tool-actions">
+              <button type="button" class="btn btn-primary" id="btnExportJson">⬇ Exportar Backup (.json)</button>
+              <button type="button" class="btn btn-soft" id="btnExportCustomOnlyJson">⬇ Exportar Minhas Criadas (.json)</button>
+              <button type="button" class="btn btn-secondary" id="btnExportCsv">📄 Exportar Planilha (.csv)</button>
+            </div>
+          </div>
+
+          <div class="tool-box">
+            <div>
+              <h4>📥 Importar Frases</h4>
+              <p>Carregue um arquivo <b>.json</b> para mesclar sem duplicar ou substituir suas frases criadas.</p>
+            </div>
+            <div class="tool-actions">
+              <label for="importModeSelect" style="font-size:12px;font-weight:700;color:#334155;">Modo de importação:</label>
+              <select id="importModeSelect">
+                <option value="merge">Mesclar com minhas frases atuais (recomendado)</option>
+                <option value="replace">Substituir minhas frases criadas pelo arquivo</option>
+              </select>
+              <input type="file" id="importFileInput" accept=".json,application/json" style="display:none">
+              <button type="button" class="btn btn-success" id="btnTriggerImport">⬆ Selecionar Arquivo (.json)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="toolsStatusMsg" class="status-msg" style="margin-top:14px;" role="status"></div>
+      </div>
     </main>
 
     <!-- NAVEGAÇÃO INFERIOR -->
@@ -1056,6 +1125,10 @@
       <button class="nav-item" data-open="view-add">
         <span class="nav-ico">➕</span>
         <span>Adicionar</span>
+      </button>
+      <button class="nav-item" data-open="view-tools">
+        <span class="nav-ico">🧰</span>
+        <span>Ferramentas</span>
       </button>
     </nav>
   </section>
@@ -1310,7 +1383,6 @@
     let practiceIndex = 0;
     let hideTranslation = false;
     let onlyFavorites = false;
-    let onlyCustom = false;
 
     function setFirebaseStatus(text, isOnline) {
       const el = document.getElementById('firebaseStatus');
@@ -1525,15 +1597,9 @@
       'view-hub': { title: 'Painel de Acesso', sub: 'Escolha uma atividade para continuar' },
       'view-practice': { title: 'Prática Guiada', sub: 'Ouça, repita e memorize no seu ritmo' },
       'view-search': { title: 'Pesquisar Frases', sub: 'Explore por palavra-chave ou categoria' },
-      'view-add': { title: 'Adicionar Atividades', sub: 'Crie novas frases e áudios personalizados' }
+      'view-add': { title: 'Adicionar Atividades', sub: 'Crie novas frases e áudios personalizados' },
+      'view-tools': { title: 'Ferramentas', sub: 'Importar e exportar frases e backups' }
     };
-
-    function syncFilterButtonsUI() {
-      const favBtn = document.getElementById('btnFilterFavs');
-      const customBtn = document.getElementById('btnFilterCustom');
-      if (favBtn) favBtn.className = onlyFavorites ? 'btn btn-primary' : 'btn btn-secondary';
-      if (customBtn) customBtn.className = onlyCustom ? 'btn btn-primary' : 'btn btn-secondary';
-    }
 
     function openSubview(viewId) {
       currentSubview = viewId;
@@ -1549,10 +1615,7 @@
       document.getElementById('topbarSub').textContent = meta.sub;
 
       if (viewId === 'view-practice') renderPracticeCard();
-      if (viewId === 'view-search') {
-        syncFilterButtonsUI();
-        renderSearchList();
-      }
+      if (viewId === 'view-search') renderSearchList();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1640,7 +1703,6 @@
       const items = getAllItems().filter(p => {
         if (cat && p.category !== cat) return false;
         if (onlyFavorites && !favorites.includes(p.uid)) return false;
-        if (onlyCustom && !p.custom) return false;
         if (!q) return true;
         return [p.category, p.english, p.translation, p.pron].join(' ').toLocaleLowerCase().includes(q);
       });
@@ -1730,14 +1792,9 @@
 
     document.getElementById('searchInput').addEventListener('input', renderSearchList);
     document.getElementById('searchCategory').addEventListener('change', renderSearchList);
-    document.getElementById('btnFilterFavs').addEventListener('click', () => {
+    document.getElementById('btnFilterFavs').addEventListener('click', e => {
       onlyFavorites = !onlyFavorites;
-      syncFilterButtonsUI();
-      renderSearchList();
-    });
-    document.getElementById('btnFilterCustom').addEventListener('click', () => {
-      onlyCustom = !onlyCustom;
-      syncFilterButtonsUI();
+      e.currentTarget.className = onlyFavorites ? 'btn btn-primary' : 'btn btn-secondary';
       renderSearchList();
     });
 
@@ -1827,34 +1884,6 @@
       openSubview('view-hub');
     });
 
-    // Atalhos diretos dos indicadores da tela inicial (Frases, Criadas, Favoritas)
-    document.getElementById('btnMetricFrases').addEventListener('click', () => {
-      onlyFavorites = false;
-      onlyCustom = false;
-      document.getElementById('searchInput').value = '';
-      document.getElementById('searchCategory').value = '';
-      goToScreen('screen-app');
-      openSubview('view-search');
-    });
-
-    document.getElementById('btnMetricCriadas').addEventListener('click', () => {
-      onlyFavorites = false;
-      onlyCustom = true;
-      document.getElementById('searchInput').value = '';
-      document.getElementById('searchCategory').value = '';
-      goToScreen('screen-app');
-      openSubview('view-search');
-    });
-
-    document.getElementById('btnMetricFavoritas').addEventListener('click', () => {
-      onlyFavorites = true;
-      onlyCustom = false;
-      document.getElementById('searchInput').value = '';
-      document.getElementById('searchCategory').value = '';
-      goToScreen('screen-app');
-      openSubview('view-search');
-    });
-
     document.getElementById('btnHomeQuick').addEventListener('click', () => {
       goToScreen('screen-home');
     });
@@ -1897,6 +1926,169 @@
         setFirebaseStatus('Modo Local', false);
       });
     }
+
+    function showToolsMessage(msg, isError = false) {
+      const el = document.getElementById('toolsStatusMsg');
+      if (!el) return;
+      el.style.color = isError ? 'var(--danger)' : 'var(--success)';
+      el.textContent = msg;
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function getDateStamp() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const payload = {
+        app: 'InglesFalado',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        customPhrases,
+        customCategories,
+        favorites
+      };
+      downloadFile(
+        'ingles-falado-backup-' + getDateStamp() + '.json',
+        JSON.stringify(payload, null, 2),
+        'application/json;charset=utf-8'
+      );
+      showToolsMessage('Backup exportado (' + customPhrases.length + ' criadas e ' + favorites.length + ' favoritas).');
+    });
+
+    document.getElementById('btnExportCustomOnlyJson').addEventListener('click', () => {
+      if (!customPhrases.length) {
+        showToolsMessage('Você ainda não possui frases criadas para exportar.', true);
+        return;
+      }
+      const payload = {
+        app: 'InglesFalado',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        customPhrases,
+        customCategories: [...new Set(customPhrases.map(p => p.category))]
+      };
+      downloadFile(
+        'minhas-frases-' + getDateStamp() + '.json',
+        JSON.stringify(payload, null, 2),
+        'application/json;charset=utf-8'
+      );
+      showToolsMessage(customPhrases.length + ' frase(s) criada(s) exportada(s).');
+    });
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const all = getAllItems();
+      const esc = v => '"' + String(v || '').replace(/"/g, '""') + '"';
+      const lines = ['Categoria;Ingles;Portugues;Pronuncia;Origem;Favorita'];
+      all.forEach(item => {
+        lines.push([
+          esc(item.category),
+          esc(item.english),
+          esc(item.translation),
+          esc(item.pron),
+          esc(item.custom ? 'Criada' : 'Original'),
+          esc(favorites.includes(item.uid) ? 'Sim' : 'Nao')
+        ].join(';'));
+      });
+      downloadFile(
+        'ingles-falado-lista-' + getDateStamp() + '.csv',
+        '\uFEFF' + lines.join('\n'),
+        'text/csv;charset=utf-8'
+      );
+      showToolsMessage('Planilha CSV gerada com ' + all.length + ' frase(s).');
+    });
+
+    document.getElementById('btnTriggerImport').addEventListener('click', () => {
+      const input = document.getElementById('importFileInput');
+      input.value = '';
+      input.click();
+    });
+
+    document.getElementById('importFileInput').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const mode = document.getElementById('importModeSelect').value;
+
+      try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+
+        let importedPhrases = [];
+        let importedCats = [];
+        let importedFavs = [];
+
+        if (Array.isArray(data)) {
+          importedPhrases = data;
+        } else if (data && typeof data === 'object') {
+          if (Array.isArray(data.customPhrases)) importedPhrases = data.customPhrases;
+          if (Array.isArray(data.customCategories)) importedCats = data.customCategories;
+          if (Array.isArray(data.favorites)) importedFavs = data.favorites;
+        }
+
+        const validPhrases = importedPhrases
+          .filter(p => p && typeof p.english === 'string' && typeof p.translation === 'string' && p.english.trim() && p.translation.trim())
+          .map((p, i) => ({
+            id: p.id || ('user_imp_' + Date.now() + '_' + i),
+            category: (p.category && String(p.category).trim()) || 'Importadas',
+            english: p.english.trim(),
+            translation: p.translation.trim(),
+            pron: p.pron ? String(p.pron).trim() : ''
+          }));
+
+        if (!validPhrases.length && !importedFavs.length) {
+          showToolsMessage('Nenhuma frase válida encontrada no arquivo .json.', true);
+          return;
+        }
+
+        if (mode === 'replace') {
+          customPhrases = validPhrases;
+          customCategories = [...new Set([...importedCats, ...validPhrases.map(p => p.category)])];
+          if (importedFavs.length) favorites = [...new Set(importedFavs)];
+          await saveStorage();
+          populateCategorySelects();
+          renderPracticeCard();
+          renderSearchList();
+          showToolsMessage('Importação concluída: ' + validPhrases.length + ' frase(s) restaurada(s).');
+        } else {
+          const existingKeys = new Set(customPhrases.map(p => (p.english + '|' + p.translation).toLowerCase()));
+          let addedCount = 0;
+          validPhrases.forEach(vp => {
+            const key = (vp.english + '|' + vp.translation).toLowerCase();
+            if (!existingKeys.has(key)) {
+              if (customPhrases.some(x => x.id === vp.id)) {
+                vp.id = 'user_imp_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+              }
+              customPhrases.push(vp);
+              existingKeys.add(key);
+              addedCount++;
+            }
+          });
+          customCategories = [...new Set([...customCategories, ...importedCats, ...validPhrases.map(p => p.category)])];
+          if (importedFavs.length) {
+            favorites = [...new Set([...favorites, ...importedFavs])];
+          }
+          await saveStorage();
+          populateCategorySelects();
+          renderPracticeCard();
+          renderSearchList();
+          showToolsMessage('Importação concluída: ' + addedCount + ' nova(s) frase(s) adicionada(s).');
+        }
+      } catch (err) {
+        console.warn(err);
+        showToolsMessage('Não foi possível importar. Escolha um arquivo .json válido.', true);
+      }
+    });
 
     populateCategorySelects();
     updateMetrics();
