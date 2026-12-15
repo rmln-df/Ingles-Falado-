@@ -1066,14 +1066,14 @@
     }
 
     #screen-app .welcome-banner {
-      background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
       border: 1px solid #bfdbfe;
       border-left: 5px solid var(--violet);
     }
 
     #screen-app .hub-card {
       border: 1px solid #c7d2fe;
-      background: linear-gradient(180deg, #ffffff 0%, #fafbff 100%);
+      background: linear-gradient(180deg, #06B6D4 0%, #fafbff 100%);
     }
 
     #screen-app .hub-card:hover {
@@ -1155,7 +1155,7 @@
     }
 
     #screen-app .flashcard {
-      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      background: linear-gradient(180deg, #0D9488 0%, #f8faff 100%);
       border: 1.5px solid #c7d2fe;
       box-shadow: 0 18px 36px -10px rgba(30, 58, 138, 0.14);
     }
@@ -1204,7 +1204,7 @@
     }
 
     #screen-app .phrase-card {
-      background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #059669 100%);
       border: 1.5px solid #dbeafe;
       border-left: 4px solid #2563eb;
       box-shadow: 0 8px 20px -6px rgba(30, 58, 138, 0.08);
@@ -1249,7 +1249,7 @@
 
     #screen-app .form-card,
     #screen-app .tool-box {
-      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+      background: linear-gradient(180deg, #EA5 0%, #fef3c7 100%);
       border: 1.5px solid #c7d2fe;
     }
 
@@ -1599,36 +1599,58 @@
     </nav>
   </section>
 
-  <!-- Firebase Realtime Database (Compat SDK) -->
+  <!-- Firebase SDK compatível: App, Authentication e Realtime Database -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
-    // Substitua os valores abaixo pelos dados reais do seu projeto Firebase
+    // Configuração do projeto Firebase Inglês Falado.
     const firebaseConfig = {
-      apiKey: "...",
-      authDomain: "...",
-      databaseURL: "...",
-      projectId: "...",
-      storageBucket: "...",
-      messagingSenderId: "...",
-      appId: "..."
+      apiKey: "AIzaSyCRZ-deRD-rDtSxHLVwoQxDnh2MXDDESmU",
+      authDomain: "ingles-falado-60a4f.firebaseapp.com",
+      databaseURL: "https://ingles-falado-60a4f-default-rtdb.firebaseio.com",
+      projectId: "ingles-falado-60a4f",
+      storageBucket: "ingles-falado-60a4f.firebasestorage.app",
+      messagingSenderId: "220451560053",
+      appId: "1:220451560053:web:e3ec6945ff85da23fdb63c"
     };
 
     const isFirebaseConfigured = Boolean(
-      firebaseConfig.apiKey &&
-      firebaseConfig.apiKey !== "..." &&
-      firebaseConfig.databaseURL &&
-      firebaseConfig.databaseURL !== "..."
+      firebaseConfig.apiKey && firebaseConfig.authDomain &&
+      firebaseConfig.databaseURL && firebaseConfig.projectId && firebaseConfig.appId
     );
 
     let dbRef = null;
-    if (isFirebaseConfigured && window.firebase) {
+    let firebaseInitInProgress = false;
+
+    // As regras atuais exigem auth != null; autenticação anônima evita login manual.
+    // Os dados continuam locais se o Firebase estiver indisponível.
+    async function initializeFirebaseConnection() {
+      if (!isFirebaseConfigured || !window.firebase) {
+        setFirebaseStatus('Modo local', false);
+        return;
+      }
+      if (dbRef || firebaseInitInProgress) return;
+      if (!navigator.onLine) {
+        setFirebaseStatus('Offline (local)', false);
+        return;
+      }
+
+      firebaseInitInProgress = true;
+      setFirebaseStatus('Conectando...', false);
       try {
         const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
+        const auth = firebase.auth(app);
+        if (!auth.currentUser) await auth.signInAnonymously();
+
         dbRef = firebase.database(app).ref('inglesFaladoApp');
+        listenFirebaseUpdates();
       } catch (err) {
-        console.warn('Falha ao inicializar o Firebase:', err);
+        console.warn('Não foi possível autenticar/conectar ao Firebase:', err);
+        setFirebaseStatus('Firebase indisponível', false);
+      } finally {
+        firebaseInitInProgress = false;
       }
     }
 
@@ -2939,7 +2961,8 @@
     }
 
     window.addEventListener('online', () => {
-      flushPendingSyncIfNeeded();
+      if (!dbRef) initializeFirebaseConnection();
+      else flushPendingSyncIfNeeded();
     });
 
     window.addEventListener('offline', () => {
@@ -2948,7 +2971,8 @@
 
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        flushPendingSyncIfNeeded();
+        if (!dbRef) initializeFirebaseConnection();
+        else flushPendingSyncIfNeeded();
       }
     });
 
@@ -3129,7 +3153,7 @@
     updateMetrics();
     renderPracticeCard();
     renderSearchList();
-    listenFirebaseUpdates();
+    initializeFirebaseConnection();
   </script>
 </body>
 </html>
