@@ -1265,6 +1265,34 @@
       box-shadow: inset 0 0 0 1px #93c5fd;
     }
 
+
+    /* LEITOR INTELIGENTE DE IDIOMAS */
+    #screen-app .language-reader {
+      background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+      border: 1.5px solid #93c5fd;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 10px 24px rgba(30, 64, 175, .08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    .language-reader textarea {
+      width: 100%; min-height: 150px; resize: vertical; box-sizing: border-box;
+      border: 1px solid #bfdbfe; border-radius: 13px; padding: 13px;
+      font: inherit; color: #172554; background: #fff; line-height: 1.55;
+    }
+    .reader-detection { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+    .reader-language-pill { display:inline-flex; align-items:center; gap:6px; padding:7px 11px;
+      border-radius:999px; background:#dbeafe; color:#1d4ed8; font-size:12px; font-weight:800; }
+    .reader-controls { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+    .reader-controls .btn { min-width:0; padding:11px 6px; }
+    .reader-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .reader-options label { display:flex; flex-direction:column; gap:6px; font-size:12px; font-weight:800; color:#334155; }
+    .reader-options select { width:100%; min-width:0; padding:10px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; }
+    @media(max-width:390px){ .reader-controls { grid-template-columns:repeat(2,minmax(0,1fr)); } .reader-options { grid-template-columns:1fr; } }
+
   </style>
 </head>
 <body>
@@ -1552,6 +1580,40 @@
               <button type="button" class="btn btn-secondary" id="btnExportCsv">📄 Exportar Planilha (.csv)</button>
             </div>
           </div>
+
+          <section class="language-reader" aria-labelledby="languageReaderTitle">
+            <div>
+              <h4 id="languageReaderTitle">🌎 Leitor Inteligente de Idiomas</h4>
+              <p>Cole ou digite um texto. O leitor identifica o idioma provável e seleciona uma voz correspondente disponível no dispositivo.</p>
+            </div>
+            <label for="readerText" style="font-size:13px;font-weight:800;color:#334155;">Texto para leitura</label>
+            <textarea id="readerText" placeholder="Digite ou cole aqui um texto em qualquer idioma..." spellcheck="true"></textarea>
+            <div class="reader-detection" aria-live="polite">
+              <span class="reader-language-pill" id="readerLanguage">🌐 Aguardando texto</span>
+              <span id="readerVoiceStatus" class="status-msg">As vozes disponíveis dependem do aparelho.</span>
+            </div>
+            <div class="reader-options">
+              <label for="readerSpeed">Velocidade
+                <select id="readerSpeed">
+                  <option value="0.7">0,7x — lenta</option>
+                  <option value="0.85">0,85x</option>
+                  <option value="1" selected>1,0x — normal</option>
+                  <option value="1.15">1,15x</option>
+                  <option value="1.3">1,3x — rápida</option>
+                </select>
+              </label>
+              <label for="readerVoice">Voz disponível
+                <select id="readerVoice"><option value="">Automática</option></select>
+              </label>
+            </div>
+            <div class="reader-controls">
+              <button type="button" class="btn btn-primary" id="readerPlay">▶ Ler</button>
+              <button type="button" class="btn btn-soft" id="readerPause">Ⅱ Pausar</button>
+              <button type="button" class="btn btn-soft" id="readerResume">▶ Continuar</button>
+              <button type="button" class="btn btn-danger" id="readerStop">■ Parar</button>
+            </div>
+            <p id="readerMessage" class="status-msg" role="status">A leitura utiliza o mecanismo de voz do navegador ou do sistema operacional.</p>
+          </section>
 
           <div class="tool-box">
             <div>
@@ -2321,6 +2383,130 @@
         `${total} frases/letras disponíveis (${basePhrases.length} originais + ${customPhrases.length} suas) · ${favorites.length} favorita(s).`;
     }
 
+    // LEITOR INTELIGENTE: detecção heurística local + vozes SpeechSynthesis do dispositivo.
+    const readerLanguageNames = {
+      en: 'Inglês', pt: 'Português', es: 'Espanhol', fr: 'Francês', de: 'Alemão',
+      it: 'Italiano', ja: 'Japonês', zh: 'Chinês', ru: 'Russo', nl: 'Holandês'
+    };
+    const readerLanguageCodes = { en:'en-US', pt:'pt-BR', es:'es-ES', fr:'fr-FR', de:'de-DE', it:'it-IT', ja:'ja-JP', zh:'zh-CN', ru:'ru-RU', nl:'nl-NL' };
+    const readerWords = {
+      en: 'the and you are is this that hello how what have with for your today please thank good morning',
+      pt: 'que não você voce para com uma umação olá obrigado obrigada bom dia como está estou isso também',
+      es: 'que no usted tú tu para con una hola gracias buenos días cómo estás como estas estoy esto',
+      fr: 'bonjour merci vous avec pour une est comment ça va je suis le la les des et',
+      de: 'hallo danke und ich bin sie das ist wie geht es guten morgen nicht bitte',
+      it: 'ciao grazie come stai buongiorno sono che per una il lo la e non',
+      nl: 'hallo dank je wel en het een voor hoe gaat het goedemorgen',
+      ru: 'привет спасибо как дела что это пожалуйста доброе утро',
+      ja: 'こんにちは ありがとう おはよう です ます 私 は ですか',
+      zh: '你好 谢谢 早上好 你好吗 我是 的 了'
+    };
+    function detectReaderLanguage(text) {
+      const value = (text || '').trim();
+      if (!value) return null;
+      if (/[\u3040-\u30ff]/.test(value)) return 'ja';
+      if (/[\u4e00-\u9fff]/.test(value)) return 'zh';
+      if (/[\u0400-\u04ff]/.test(value)) return 'ru';
+      const lower = value.toLocaleLowerCase();
+      const words = lower.match(/[\p{L}]+/gu) || [];
+      const scores = {};
+      Object.entries(readerWords).forEach(([lang, dictionary]) => {
+        const set = new Set(dictionary.split(/\s+/));
+        scores[lang] = words.reduce((sum, word) => sum + (set.has(word) ? 2 : 0), 0);
+      });
+      if (/[¿¡ñ]/i.test(value)) scores.es += 3;
+      if (/[àâçéèêëîïôùûüÿœ]/i.test(value)) scores.fr += 2;
+      if (/[äöüß]/i.test(value)) scores.de += 2;
+      if (/[ãõ]/i.test(value)) scores.pt += 2;
+      if (/[łńśźż]/i.test(value)) scores.nl += 1;
+      const ranked = Object.entries(scores).sort((a,b) => b[1]-a[1]);
+      // Sem pistas suficientes, adota inglês como padrão mais provável para este app.
+      return ranked[0] && ranked[0][1] > 0 ? ranked[0][0] : 'en';
+    }
+    function readerElements() {
+      return {
+        text: document.getElementById('readerText'), language: document.getElementById('readerLanguage'),
+        voice: document.getElementById('readerVoice'), speed: document.getElementById('readerSpeed'),
+        voiceStatus: document.getElementById('readerVoiceStatus'), message: document.getElementById('readerMessage')
+      };
+    }
+    function getReaderVoices() {
+      return ('speechSynthesis' in window) ? window.speechSynthesis.getVoices() : [];
+    }
+    function updateReaderDetection() {
+      const el = readerElements();
+      if (!el.text) return;
+      const lang = detectReaderLanguage(el.text.value);
+      el.language.textContent = lang ? `🌐 ${readerLanguageNames[lang] || lang} (${readerLanguageCodes[lang] || lang}) · automático` : '🌐 Aguardando texto';
+      if (!lang) { el.voiceStatus.textContent = 'Digite ou cole um texto para identificar o idioma.'; return; }
+      const voices = getReaderVoices();
+      const matches = voices.filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+      el.voiceStatus.textContent = matches.length ? `${matches.length} voz(es) compatível(is) encontrada(s).` : 'Nenhuma voz desse idioma foi encontrada. O navegador poderá usar uma voz padrão.';
+      refreshReaderVoiceOptions(lang);
+    }
+    function refreshReaderVoiceOptions(lang) {
+      const el = readerElements();
+      if (!el.voice) return;
+      const previous = el.voice.value;
+      const voices = getReaderVoices();
+      el.voice.innerHTML = '<option value="">Automática</option>';
+      voices.forEach((voice, index) => {
+        const option = document.createElement('option');
+        option.value = String(index);
+        option.textContent = `${voice.name} (${voice.lang})`;
+        el.voice.appendChild(option);
+      });
+      if (previous && [...el.voice.options].some(o => o.value === previous)) el.voice.value = previous;
+      else {
+        const preferred = voices.findIndex(v => lang && v.lang.toLowerCase().startsWith(lang));
+        if (preferred >= 0) el.voice.value = String(preferred);
+      }
+    }
+    function speakReaderText() {
+      const el = readerElements();
+      const text = el.text && el.text.value.trim();
+      if (!text) { el.message.textContent = 'Digite ou cole um texto antes de iniciar a leitura.'; return; }
+      if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+        el.message.textContent = 'Este navegador ou dispositivo não oferece leitura de voz (SpeechSynthesis).'; return;
+      }
+      const lang = detectReaderLanguage(text) || 'en';
+      const voices = getReaderVoices();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = readerLanguageCodes[lang] || lang;
+      utterance.rate = Number(el.speed.value) || 1;
+      const chosen = el.voice.value !== '' ? voices[Number(el.voice.value)] : voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang));
+      if (chosen) { utterance.voice = chosen; utterance.lang = chosen.lang; }
+      utterance.onstart = () => { el.message.textContent = `Lendo em ${readerLanguageNames[lang] || lang}...`; };
+      utterance.onend = () => { el.message.textContent = 'Leitura concluída.'; };
+      utterance.onerror = (event) => { el.message.textContent = `Não foi possível concluir a leitura: ${event.error || 'erro de voz'}.`; };
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(utterance);
+    }
+    function initLanguageReader() {
+      const el = readerElements();
+      if (!el.text || el.text.dataset.readerReady) return;
+      el.text.dataset.readerReady = '1';
+      el.text.addEventListener('input', updateReaderDetection);
+      document.getElementById('readerPlay').addEventListener('click', speakReaderText);
+      document.getElementById('readerPause').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.pause();
+        el.message.textContent = 'Leitura pausada.';
+      });
+      document.getElementById('readerResume').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.resume();
+        el.message.textContent = 'Continuando a leitura...';
+      });
+      document.getElementById('readerStop').addEventListener('click', () => {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        el.message.textContent = 'Leitura interrompida.';
+      });
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.addEventListener?.('voiceschanged', updateReaderDetection);
+        setTimeout(updateReaderDetection, 250);
+      }
+      updateReaderDetection();
+    }
+
     function populateCategorySelects() {
       const cats = getAllCategories();
       const targets = [
@@ -2355,7 +2541,7 @@
       'view-practice': { title: 'Prática Guiada', sub: 'Ouça, repita e memorize no seu ritmo' },
       'view-search': { title: 'Pesquisar Frases', sub: 'Explore por palavra-chave ou categoria' },
       'view-add': { title: 'Adicionar Atividades', sub: 'Crie novas frases, letras e áudios personalizados' },
-      'view-tools': { title: 'Ferramentas', sub: 'Importar e exportar frases e backups' }
+      'view-tools': { title: 'Ferramentas', sub: 'Leitor de idiomas, importação e exportação de frases e backups' }
     };
 
     function openSubview(viewId) {
@@ -2375,6 +2561,7 @@
 
       if (viewId === 'view-practice') renderPracticeCard();
       if (viewId === 'view-search') renderSearchList();
+      if (viewId === 'view-tools') initLanguageReader();
       safeScrollTop();
     }
 
@@ -3149,6 +3336,7 @@
       });
     }
 
+    initLanguageReader();
     populateCategorySelects();
     updateMetrics();
     renderPracticeCard();
