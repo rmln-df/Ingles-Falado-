@@ -1293,6 +1293,8 @@
     .reader-options select { width:100%; min-width:0; padding:10px; border:1px solid #cbd5e1; border-radius:10px; background:#fff; }
     @media(max-width:390px){ .reader-controls { grid-template-columns:repeat(2,minmax(0,1fr)); } .reader-options { grid-template-columns:1fr; } }
 
+  
+
   </style>
 </head>
 <body>
@@ -1564,7 +1566,7 @@
         <div class="welcome-banner">
           <div>
             <h3>🧰 Ferramentas de Frases</h3>
-            <p>Exporte backup das suas frases e letras ou importe arquivos (.json) para restaurar/somar.</p>
+            <p>Traduza entre inglês e português, ouça textos, exporte backups e importe arquivos (.json).</p>
           </div>
         </div>
 
@@ -1588,6 +1590,21 @@
             </div>
             <label for="readerText" style="font-size:13px;font-weight:800;color:#334155;">Texto para leitura</label>
             <textarea id="readerText" placeholder="Digite ou cole aqui um texto em qualquer idioma..." spellcheck="true"></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <select id="translateDirection" aria-label="Direção da tradução" style="flex:1 1 190px;padding:9px 10px;font-size:13px;">
+                <option value="en-pt">EN → PT (Inglês para Português)</option>
+                <option value="pt-en">PT → EN (Português para Inglês)</option>
+              </select>
+              <button type="button" class="btn btn-soft" id="btnTranslateText" style="padding:9px 12px;font-size:13px;">🌐 Traduzir</button>
+              <button type="button" class="btn btn-secondary" id="btnSwapTranslateDir" style="padding:9px 10px;font-size:13px;" title="Inverter">⇄</button>
+            </div>
+            <label for="translateTargetText" style="font-size:13px;font-weight:800;color:#334155;">Tradução</label>
+            <textarea id="translateTargetText" placeholder="A tradução aparecerá aqui..." readonly style="min-height:92px;"></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button type="button" class="btn btn-soft" id="btnSpeakTranslation" style="padding:8px 11px;font-size:12px;">🔊 Ouvir tradução</button>
+              <button type="button" class="btn btn-secondary" id="btnCopyTranslation" style="padding:8px 11px;font-size:12px;">📋 Copiar</button>
+            </div>
+            <p id="translateStatus" class="status-msg" role="status" style="margin-top:0;">Tradução EN ↔ PT pronta.</p>
             <div class="reader-detection" aria-live="polite">
               <span class="reader-language-pill" id="readerLanguage">🌐 Aguardando texto</span>
               <span id="readerVoiceStatus" class="status-msg">As vozes disponíveis dependem do aparelho.</span>
@@ -2561,7 +2578,7 @@
 
       if (viewId === 'view-practice') renderPracticeCard();
       if (viewId === 'view-search') renderSearchList();
-      if (viewId === 'view-tools') initLanguageReader();
+      if (viewId === 'view-tools') { initLanguageReader(); initBidirectionalTranslator(); }
       safeScrollTop();
     }
 
@@ -3336,7 +3353,179 @@
       });
     }
 
+
+    // TRADUTOR INLINE NO LEITOR INTELIGENTE (EN <-> PT)
+    function getTranslatorElements() {
+      return {
+        dir: document.getElementById('translateDirection'),
+        swapBtn: document.getElementById('btnSwapTranslateDir'),
+        translateBtn: document.getElementById('btnTranslateText'),
+        source: document.getElementById('readerText'),
+        target: document.getElementById('translateTargetText'),
+        speakBtn: document.getElementById('btnSpeakTranslation'),
+        copyBtn: document.getElementById('btnCopyTranslation'),
+        status: document.getElementById('translateStatus')
+      };
+    }
+
+    const LOCAL_EN_PT = {
+      'see you later': 'Até mais tarde',
+      'see you soon': 'Até breve',
+      'good morning': 'Bom dia',
+      'good afternoon': 'Boa tarde',
+      'good evening': 'Boa noite',
+      'good night': 'Boa noite',
+      'how are you': 'Como você está',
+      'thank you': 'Obrigado',
+      'thanks': 'Obrigado',
+      'i love you': 'Eu te amo',
+      'i don't know': 'Eu não sei',
+      'no problem': 'Sem problema'
+    };
+
+    const LOCAL_PT_EN = Object.fromEntries(
+      Object.entries(LOCAL_EN_PT).map(([en, pt]) => [pt.toLowerCase(), en.replace(/^./, c => c.toUpperCase())])
+    );
+
+    async function fetchTranslationWithFallback(text, sl, tl) {
+      const slice = text.slice(0, 1500);
+
+      // 1) MyMemory
+      try {
+        const pair = sl + '|' + tl;
+        const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(slice) + '&langpair=' + encodeURIComponent(pair);
+        const resp = await fetch(url);
+        if (resp.ok) {
+          const data = await resp.json();
+          const t = data && data.responseData && data.responseData.translatedText
+            ? String(data.responseData.translatedText).trim()
+            : '';
+          const matchesMyMemoryQuota = /mymemory warning|query length limit|invalid language pair/i.test(t);
+          if (t && !matchesMyMemoryQuota && t.toLowerCase() !== slice.toLowerCase()) {
+            return { text: t, source: 'MyMemory' };
+          }
+        }
+      } catch (e) {}
+
+      // 2) Google Translate gtx endpoint
+      try {
+        const gUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' +
+          encodeURIComponent(sl) + '&tl=' + encodeURIComponent(tl) + '&dt=t&q=' + encodeURIComponent(slice);
+        const resp = await fetch(gUrl);
+        if (resp.ok) {
+          const data = await resp.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            const joined = data[0].map(seg => (Array.isArray(seg) ? seg[0] : '')).join('').trim();
+            if (joined) return { text: joined, source: 'Google' };
+          }
+        }
+      } catch (e) {}
+
+      // 3) Dicionário local rápido para expressões comuns
+      const key = slice.toLowerCase().replace(/[.!?]+$/g, '').trim();
+      if (sl === 'en' && LOCAL_EN_PT[key]) {
+        return { text: LOCAL_EN_PT[key], source: 'Local' };
+      }
+      if (sl === 'pt' && LOCAL_PT_EN[key]) {
+        return { text: LOCAL_PT_EN[key], source: 'Local' };
+      }
+
+      return null;
+    }
+
+    async function translateBidirectional() {
+      const el = getTranslatorElements();
+      if (!el.source || !el.target || !el.dir || !el.status) return;
+      const text = el.source.value.trim();
+      if (!text) {
+        el.status.style.color = 'var(--danger)';
+        el.status.textContent = 'Digite ou cole um texto para traduzir.';
+        return;
+      }
+
+      const isEnToPt = el.dir.value === 'en-pt';
+      const sl = isEnToPt ? 'en' : 'pt';
+      const tl = isEnToPt ? 'pt' : 'en';
+      el.status.style.color = 'var(--muted)';
+      el.status.textContent = 'Traduzindo...';
+      el.translateBtn.disabled = true;
+
+      try {
+        const result = await fetchTranslationWithFallback(text, sl, tl);
+        if (!result || !result.text) {
+          throw new Error('Sem tradução disponível');
+        }
+        el.target.value = result.text;
+        el.status.style.color = 'var(--success)';
+        el.status.textContent = (isEnToPt ? 'Traduzido (EN → PT)' : 'Traduzido (PT → EN)') + ' · ' + result.source;
+      } catch (err) {
+        console.warn('Erro na tradução:', err);
+        el.status.style.color = 'var(--danger)';
+        el.status.textContent = 'Não foi possível traduzir agora. Verifique a ligação à internet.';
+      } finally {
+        el.translateBtn.disabled = false;
+      }
+    }
+
+    function initBidirectionalTranslator() {
+      const el = getTranslatorElements();
+      if (!el.dir || el.dir.dataset.translatorReady) return;
+      el.dir.dataset.translatorReady = '1';
+
+      el.swapBtn.addEventListener('click', () => {
+        el.dir.value = el.dir.value === 'en-pt' ? 'pt-en' : 'en-pt';
+        const prevSource = el.source.value;
+        const prevTarget = el.target.value;
+        el.source.value = prevTarget || prevSource;
+        el.target.value = prevTarget ? prevSource : '';
+        updateReaderDetection();
+      });
+
+      el.translateBtn.addEventListener('click', translateBidirectional);
+
+      el.speakBtn.addEventListener('click', () => {
+        const isEnToPt = el.dir.value === 'en-pt';
+        const textToSpeak = (el.target.value || el.source.value || '').trim();
+        if (!textToSpeak) {
+          el.status.style.color = 'var(--danger)';
+          el.status.textContent = 'Não há texto para reproduzir.';
+          return;
+        }
+        stopAudioAndSpeech();
+        if ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+          const u = new SpeechSynthesisUtterance(textToSpeak);
+          const targetLang = el.target.value ? (isEnToPt ? 'pt-BR' : 'en-US') : (isEnToPt ? 'en-US' : 'pt-BR');
+          u.lang = targetLang;
+          const voices = speechSynthesis.getVoices() || [];
+          const prefix = targetLang.slice(0, 2).toLowerCase();
+          const voice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+          if (voice) u.voice = voice;
+          speechSynthesis.speak(u);
+          el.status.style.color = 'var(--success)';
+          el.status.textContent = 'Reproduzindo áudio (' + targetLang + ')...';
+        }
+      });
+
+      el.copyBtn.addEventListener('click', async () => {
+        const val = el.target.value.trim();
+        if (!val) {
+          el.status.style.color = 'var(--danger)';
+          el.status.textContent = 'Nada para copiar.';
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(val);
+        } catch (e) {
+          el.target.select();
+          document.execCommand('copy');
+        }
+        el.status.style.color = 'var(--success)';
+        el.status.textContent = 'Tradução copiada!';
+      });
+    }
+
     initLanguageReader();
+    initBidirectionalTranslator();
     populateCategorySelects();
     updateMetrics();
     renderPracticeCard();
